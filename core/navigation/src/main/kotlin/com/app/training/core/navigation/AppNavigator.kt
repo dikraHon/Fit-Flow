@@ -5,6 +5,9 @@ import androidx.compose.runtime.snapshots.SnapshotStateList
 
 interface AppNavigator {
     val backStack: SnapshotStateList<ScreenNavKey>
+    val currentKey: ScreenNavKey
+        get() = backStack.lastOrNull() ?: ScreenNavKey.Onboarding
+
     fun navigate(key: ScreenNavKey)
     fun replaceAll(key: ScreenNavKey)
     fun navigateBack()

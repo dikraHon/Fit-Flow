@@ -1,6 +1,12 @@
 package com.app.training.presentation.settings
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -18,7 +24,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.outlined.Menu
+import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.FitnessCenter
@@ -55,7 +62,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.platform.LocalContext
+import androidx.core.content.ContextCompat
 import com.app.training.domain.model.CustomExercise
+import com.app.training.domain.model.ReminderFrequency
+import com.app.training.ui.components.FitFlowReminderDialog
 import com.app.training.ui.theme.FitFlowColors
 import org.koin.androidx.compose.koinViewModel
 
@@ -64,13 +75,44 @@ private val RestGreen = FitFlowColors.RestGreen
 
 @Composable
 fun SettingsScreen(
+    onOpenMenu: () -> Unit = {},
     onNavigateBack: () -> Unit,
     viewModel: SettingsViewModel = koinViewModel()
 ) {
+    val context = LocalContext.current
     val settings by viewModel.settingsState.collectAsStateWithLifecycle()
     val exercises by viewModel.exercisesState.collectAsStateWithLifecycle()
+    val reminderSettings by viewModel.reminderSettingsState.collectAsStateWithLifecycle()
     var showAddDialog by remember { mutableStateOf(false) }
+    var showReminderDialog by remember { mutableStateOf(false) }
     var exerciseToDelete by remember { mutableStateOf<CustomExercise?>(null) }
+
+    val notificationPermissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission()
+    ) { }
+
+    if (showReminderDialog) {
+        FitFlowReminderDialog(
+            initialFrequencyIndex = reminderSettings.frequency.ordinal,
+            initialHour = reminderSettings.hour,
+            initialMinute = reminderSettings.minute,
+            onDismiss = { showReminderDialog = false },
+            onSave = { freqIndex, hour, minute ->
+                val freq = ReminderFrequency.entries.getOrElse(freqIndex) { ReminderFrequency.OFF }
+                if (freq != ReminderFrequency.OFF && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    val granted = ContextCompat.checkSelfPermission(
+                        context,
+                        Manifest.permission.POST_NOTIFICATIONS
+                    ) == PackageManager.PERMISSION_GRANTED
+                    if (!granted) {
+                        notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                    }
+                }
+                viewModel.updateReminderSettings(freq, hour, minute)
+                showReminderDialog = false
+            }
+        )
+    }
 
     if (showAddDialog) {
         AddExerciseDialog(
@@ -127,11 +169,11 @@ fun SettingsScreen(
                     .padding(horizontal = 16.dp, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                IconButton(onClick = onNavigateBack) {
+                IconButton(onClick = onOpenMenu) {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                        contentDescription = "Назад",
-                        tint = MaterialTheme.colorScheme.onBackground
+                        imageVector = Icons.Outlined.Menu,
+                        contentDescription = "Меню",
+                        tint = FitFlowColors.BrandAccent
                     )
                 }
                 Spacer(modifier = Modifier.width(8.dp))
@@ -147,7 +189,6 @@ fun SettingsScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
-                .background(MaterialTheme.colorScheme.background)
                 .verticalScroll(rememberScrollState())
                 .navigationBarsPadding()
                 .padding(20.dp),
@@ -337,6 +378,54 @@ fun SettingsScreen(
                         text = "$totalMinutes минут ($totalSeconds сек)",
                         style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
                         color = ProgressBlue
+                    )
+                }
+            }
+
+            // Reminders Card
+            val reminderSummary = when (reminderSettings.frequency) {
+                ReminderFrequency.OFF -> "Выключены"
+                ReminderFrequency.DAILY -> "Каждый день в ${reminderSettings.formattedTime}"
+                ReminderFrequency.EVERY_OTHER_DAY -> "Через день в ${reminderSettings.formattedTime}"
+            }
+            Card(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { showReminderDialog = true },
+                shape = RoundedCornerShape(16.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(
+                            imageVector = Icons.Outlined.Notifications,
+                            contentDescription = null,
+                            tint = FitFlowColors.BrandAccent
+                        )
+                        Spacer(modifier = Modifier.width(12.dp))
+                        Column {
+                            Text(
+                                text = "Напоминания о тренировках",
+                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                            Text(
+                                text = reminderSummary,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = if (reminderSettings.isEnabled) FitFlowColors.BrandAccent else MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+                    Text(
+                        text = "Изменить",
+                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
+                        color = FitFlowColors.BrandAccent
                     )
                 }
             }

@@ -19,7 +19,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.outlined.Menu
 import androidx.compose.material.icons.filled.CalendarToday
 import androidx.compose.material.icons.filled.DeleteForever
 import androidx.compose.material.icons.filled.FitnessCenter
@@ -65,6 +65,7 @@ private val ExerciseRed = FitFlowColors.ExerciseRed
 
 @Composable
 fun StatisticsScreen(
+    onOpenMenu: () -> Unit = {},
     onNavigateBack: () -> Unit,
     viewModel: StatisticsViewModel = koinViewModel()
 ) {
@@ -118,11 +119,11 @@ fun StatisticsScreen(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    IconButton(onClick = onNavigateBack) {
+                    IconButton(onClick = onOpenMenu) {
                         Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Назад",
-                            tint = MaterialTheme.colorScheme.onBackground
+                            imageVector = Icons.Outlined.Menu,
+                            contentDescription = "Меню",
+                            tint = FitFlowColors.BrandAccent
                         )
                     }
                     Spacer(modifier = Modifier.width(8.dp))
@@ -147,7 +148,6 @@ fun StatisticsScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
-                .background(MaterialTheme.colorScheme.background)
                 .navigationBarsPadding()
                 .padding(horizontal = 20.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)

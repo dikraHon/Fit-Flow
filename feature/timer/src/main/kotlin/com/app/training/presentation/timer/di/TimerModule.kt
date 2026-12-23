@@ -1,5 +1,6 @@
 package com.app.training.presentation.timer.di
 
+import com.app.training.core.navigation.AppDrawerController
 import com.app.training.core.navigation.NavEntryContributor
 import com.app.training.core.navigation.ScreenNavKey
 import com.app.training.presentation.timer.TimerScreen
@@ -21,10 +22,12 @@ val timerModule = module {
         )
     }
     single<NavEntryContributor>(named("timer")) {
+        val drawerController = get<AppDrawerController>()
         NavEntryContributor { navigator ->
             entry<ScreenNavKey.Timer> { key ->
                 TimerScreen(
                     isContinue = key.isContinue,
+                    onOpenMenu = { drawerController.open() },
                     onNavigateToMenu = { navigator.returnToRoot() }
                 )
             }

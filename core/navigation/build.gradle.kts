@@ -10,6 +10,7 @@ android {
 dependencies {
     api(libs.androidx.navigation3.runtime)
     api(libs.androidx.navigation3.ui)
+    api(libs.androidx.lifecycle.viewmodel.navigation3)
     implementation(libs.koin.core)
     implementation(libs.koin.androidx.compose)
 }

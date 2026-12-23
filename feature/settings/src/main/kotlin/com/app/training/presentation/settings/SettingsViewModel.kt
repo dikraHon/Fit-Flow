@@ -3,13 +3,17 @@ package com.app.training.presentation.settings
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.app.training.domain.model.CustomExercise
+import com.app.training.domain.model.ReminderFrequency
+import com.app.training.domain.model.ReminderSettings
 import com.app.training.domain.model.WorkoutSettings
 import com.app.training.domain.usecase.DeleteCustomExerciseUseCase
 import com.app.training.domain.usecase.GetExercisesUseCase
+import com.app.training.domain.usecase.GetReminderSettingsUseCase
 import com.app.training.domain.usecase.GetSettingsUseCase
 import com.app.training.domain.usecase.SaveCustomExerciseUseCase
 import com.app.training.domain.usecase.SaveSettingsUseCase
 import com.app.training.domain.usecase.ToggleExerciseUseCase
+import com.app.training.domain.usecase.UpdateReminderSettingsUseCase
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -25,7 +29,9 @@ class SettingsViewModel(
     getExercisesUseCase: GetExercisesUseCase,
     private val saveCustomExerciseUseCase: SaveCustomExerciseUseCase,
     private val toggleExerciseUseCase: ToggleExerciseUseCase,
-    private val deleteCustomExerciseUseCase: DeleteCustomExerciseUseCase
+    private val deleteCustomExerciseUseCase: DeleteCustomExerciseUseCase,
+    getReminderSettingsUseCase: GetReminderSettingsUseCase,
+    private val updateReminderSettingsUseCase: UpdateReminderSettingsUseCase
 ) : ViewModel() {
 
     private val _settingsState = MutableStateFlow(WorkoutSettings())
@@ -36,6 +42,13 @@ class SettingsViewModel(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5000),
             initialValue = emptyList()
+        )
+
+    val reminderSettingsState: StateFlow<ReminderSettings> = getReminderSettingsUseCase()
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000),
+            initialValue = ReminderSettings()
         )
 
     init {
@@ -86,6 +99,18 @@ class SettingsViewModel(
                     targetValue = targetValue.coerceAtLeast(1),
                     isEnabled = true,
                     isDefault = false
+                )
+            )
+        }
+    }
+
+    fun updateReminderSettings(frequency: ReminderFrequency, hour: Int, minute: Int) {
+        viewModelScope.launch {
+            updateReminderSettingsUseCase(
+                ReminderSettings(
+                    frequency = frequency,
+                    hour = hour,
+                    minute = minute
                 )
             )
         }

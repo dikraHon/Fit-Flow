@@ -48,6 +48,15 @@ class NavEntryContributorsTest {
             navigator.navigate(ScreenNavKey.Statistics)
             navigator.returnToRoot()
             assertEquals(listOf(ScreenNavKey.MainMenu), navigator.backStack.toList())
+
+            val drawer = koinApp.koin.get<com.app.training.core.navigation.AppDrawerController>()
+            assertEquals(false, drawer.isOpen.value)
+            drawer.open()
+            assertEquals(true, drawer.isOpen.value)
+            drawer.close()
+            assertEquals(false, drawer.isOpen.value)
+            drawer.toggle()
+            assertEquals(true, drawer.isOpen.value)
         } finally {
             koinApp.close()
         }

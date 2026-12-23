@@ -3,6 +3,7 @@ package com.app.training.domain.di
 import com.app.training.domain.usecase.CalculateXpUseCase
 import com.app.training.domain.usecase.DeleteCustomExerciseUseCase
 import com.app.training.domain.usecase.GetExercisesUseCase
+import com.app.training.domain.usecase.GetReminderSettingsUseCase
 import com.app.training.domain.usecase.GetSettingsUseCase
 import com.app.training.domain.usecase.GetTodayWorkoutsUseCase
 import com.app.training.domain.usecase.GetUserProfileUseCase
@@ -14,6 +15,7 @@ import com.app.training.domain.usecase.SaveSettingsUseCase
 import com.app.training.domain.usecase.SaveUserNameUseCase
 import com.app.training.domain.usecase.SaveWorkoutResultUseCase
 import com.app.training.domain.usecase.ToggleExerciseUseCase
+import com.app.training.domain.usecase.UpdateReminderSettingsUseCase
 import org.koin.dsl.module
 
 val domainModule = module {
@@ -26,6 +28,8 @@ val domainModule = module {
     factory { GetUserProfileUseCase(get()) }
     factory { SaveUserNameUseCase(get()) }
     factory { GetUserProgressUseCase(get()) }
+    factory { GetReminderSettingsUseCase(get()) }
+    factory { UpdateReminderSettingsUseCase(get(), get()) }
     factory { ResetAllProgressUseCase(get(), get()) }
     factory { GetExercisesUseCase(get()) }
     factory { SaveCustomExerciseUseCase(get()) }

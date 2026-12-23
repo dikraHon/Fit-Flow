@@ -1,5 +1,6 @@
 package com.app.training.presentation.mainmenu.di
 
+import com.app.training.core.navigation.AppDrawerController
 import com.app.training.core.navigation.NavEntryContributor
 import com.app.training.core.navigation.ScreenNavKey
 import com.app.training.presentation.mainmenu.MainMenuScreen
@@ -9,11 +10,13 @@ import org.koin.core.qualifier.named
 import org.koin.dsl.module
 
 val mainMenuModule = module {
-    viewModel { MainMenuViewModel(get(), get(), get()) }
+    viewModel { MainMenuViewModel(get(), get(), get(), get(), get(), get(), get()) }
     single<NavEntryContributor>(named("mainMenu")) {
+        val drawerController = get<AppDrawerController>()
         NavEntryContributor { navigator ->
             entry<ScreenNavKey.MainMenu> {
                 MainMenuScreen(
+                    onOpenMenu = { drawerController.open() },
                     onNavigateToTimer = { isContinue ->
                         navigator.navigate(ScreenNavKey.Timer(isContinue = isContinue))
                     },

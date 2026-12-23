@@ -64,7 +64,7 @@ fun OnboardingScreen(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         FitFlowTopBrandBar(
-            onMenuClick = {},
+            onMenuClick = null,
             onNotificationsClick = {},
             showNotificationBadge = true
         )

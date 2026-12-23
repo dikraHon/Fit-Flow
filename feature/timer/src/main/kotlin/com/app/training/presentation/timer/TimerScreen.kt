@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.TrendingUp
+import androidx.compose.material.icons.outlined.Menu
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Close
@@ -62,6 +63,7 @@ private val ProgressBlue = FitFlowColors.ProgressBlue
 @Composable
 fun TimerScreen(
     isContinue: Boolean = false,
+    onOpenMenu: () -> Unit = {},
     onNavigateToMenu: () -> Unit,
     viewModel: TimerViewModel = koinViewModel(parameters = { parametersOf(isContinue) })
 ) {
@@ -95,11 +97,11 @@ fun TimerScreen(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                IconButton(onClick = { viewModel.finishWorkoutEarly() }) {
+                IconButton(onClick = onOpenMenu) {
                     Icon(
-                        imageVector = Icons.Default.Close,
-                        contentDescription = "Завершить",
-                        tint = MaterialTheme.colorScheme.onBackground
+                        imageVector = Icons.Outlined.Menu,
+                        contentDescription = "Меню",
+                        tint = FitFlowColors.BrandAccent
                     )
                 }
 
@@ -109,7 +111,13 @@ fun TimerScreen(
                     color = ProgressBlue
                 )
 
-                Spacer(modifier = Modifier.size(48.dp))
+                IconButton(onClick = { viewModel.finishWorkoutEarly() }) {
+                    Icon(
+                        imageVector = Icons.Default.Close,
+                        contentDescription = "Завершить",
+                        tint = MaterialTheme.colorScheme.onBackground
+                    )
+                }
             }
 
             // Exercise Title & Status Badge

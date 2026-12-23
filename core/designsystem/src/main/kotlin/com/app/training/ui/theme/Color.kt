@@ -29,6 +29,15 @@ object FitFlowColors {
     val TextSecondary = Color(0xFFB4C5D8)
     val TextPlaceholder = Color(0xFF6B7F99)
 
+    // Drawer palette matching FitFlow menu mockup
+    val DrawerStartDark = Color(0xFF020814)
+    val DrawerMidNavy = Color(0xFF03193A)
+    val DrawerEndBlue = Color(0xFF0052A6)
+    val DrawerActiveBg = Color(0xCC064487)
+    val DrawerActiveBorder = Color(0xFF1CC5F7)
+    val DrawerActiveContent = Color(0xFF22D3EE)
+    val DrawerInactiveContent = Color(0xFF839BB5)
+
     // Semantic workout colors
     val ProgressBlue = Color(0xFF1E88E5)
     val RestGreen = Color(0xFF4CAF50)
