@@ -1,0 +1,9 @@
+package com.app.training.core.navigation.di
+
+import com.app.training.core.navigation.AppNavigator
+import com.app.training.core.navigation.BackStackAppNavigator
+import org.koin.dsl.module
+
+val navigationModule = module {
+    single<AppNavigator> { BackStackAppNavigator() }
+}
