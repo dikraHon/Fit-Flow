@@ -10,7 +10,25 @@ import org.koin.core.qualifier.named
 import org.koin.dsl.module
 
 val settingsModule = module {
-    viewModel { SettingsViewModel(get(), get(), get(), get(), get(), get(), get(), get()) }
+    viewModel {
+        SettingsViewModel(
+            getSettingsUseCase = get(),
+            saveSettingsUseCase = get(),
+            getExercisesUseCase = get(),
+            saveCustomExerciseUseCase = get(),
+            toggleExerciseUseCase = get(),
+            deleteCustomExerciseUseCase = get(),
+            getReminderSettingsUseCase = get(),
+            updateReminderSettingsUseCase = get(),
+            getUserProfileUseCase = get(),
+            saveUserNameUseCase = get(),
+            getWorkoutPresetsUseCase = get(),
+            getSelectedWorkoutPresetUseCase = get(),
+            selectWorkoutPresetUseCase = get(),
+            saveWorkoutPresetUseCase = get(),
+            deleteWorkoutPresetUseCase = get()
+        )
+    }
     single<NavEntryContributor>(named("settings")) {
         val drawerController = get<AppDrawerController>()
         NavEntryContributor { navigator ->

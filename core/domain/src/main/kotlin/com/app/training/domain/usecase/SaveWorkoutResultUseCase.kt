@@ -24,8 +24,6 @@ class SaveWorkoutResultUseCase(
         val insertedId = workoutRepository.saveWorkoutResult(finalResult)
         progressRepository.addXp(earnedXp)
 
-        // Automatic difficulty progression:
-        // If there were NO failed exercises during the session, auto-increment difficulty for all active exercises!
         if (!timestampedResult.hasFailedExercises) {
             exerciseRepository.incrementEnabledExercisesDifficulty()
         }

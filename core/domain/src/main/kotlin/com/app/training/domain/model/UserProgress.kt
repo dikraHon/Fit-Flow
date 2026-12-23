@@ -13,16 +13,16 @@ data class UserProgress(
 
     companion object {
         private val LEVEL_THRESHOLDS = intArrayOf(
-            0,      // Level 1: 0 XP
-            1000,   // Level 2: 1000 XP
-            2500,   // Level 3: 2500 XP
-            5000,   // Level 4: 5000 XP
-            9000,   // Level 5: 9000 XP
-            14000,  // Level 6: 14000 XP
-            20000,  // Level 7: 20000 XP
-            27000,  // Level 8: 27000 XP
-            35000,  // Level 9: 35000 XP
-            45000   // Level 10: 45000 XP
+            0,
+            1000,
+            2500,
+            5000,
+            9000,
+            14000,
+            20000,
+            27000,
+            35000,
+            45000
         )
 
         fun getXpForLevel(level: Int): Int {

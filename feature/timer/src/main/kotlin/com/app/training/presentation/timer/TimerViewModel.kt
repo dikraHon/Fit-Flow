@@ -8,6 +8,7 @@ import com.app.training.domain.model.WorkoutResult
 import com.app.training.domain.model.WorkoutSettings
 import com.app.training.domain.sound.SoundVibratorManager
 import com.app.training.domain.usecase.GetExercisesUseCase
+import com.app.training.domain.usecase.GetSelectedWorkoutPresetUseCase
 import com.app.training.domain.usecase.GetSettingsUseCase
 import com.app.training.domain.usecase.GetTodayWorkoutsUseCase
 import com.app.training.domain.usecase.SaveWorkoutResultUseCase
@@ -24,6 +25,7 @@ class TimerViewModel(
     private val isContinue: Boolean,
     private val getSettingsUseCase: GetSettingsUseCase,
     private val getExercisesUseCase: GetExercisesUseCase,
+    private val getSelectedWorkoutPresetUseCase: GetSelectedWorkoutPresetUseCase,
     private val saveWorkoutResultUseCase: SaveWorkoutResultUseCase,
     private val getTodayWorkoutsUseCase: GetTodayWorkoutsUseCase,
     private val soundVibratorManager: SoundVibratorManager,
@@ -48,9 +50,31 @@ class TimerViewModel(
 
     private fun loadSettingsAndStart() {
         viewModelScope.launch {
-            val settings = getSettingsUseCase().first()
-            val exercisesList = getExercisesUseCase.getEnabled().first()
-            activeExercises = if (exercisesList.isNotEmpty()) exercisesList else CustomExercise.DEFAULT_EXERCISES
+            val baseSettings = getSettingsUseCase().first()
+            val selectedPreset = getSelectedWorkoutPresetUseCase().first()
+            val allEnabledExercises = getExercisesUseCase.getEnabled().first()
+                .ifEmpty { CustomExercise.DEFAULT_EXERCISES }
+
+            val settings = if (selectedPreset.usesAllEnabledExercises) {
+                baseSettings
+            } else {
+                baseSettings.copy(
+                    workIntervalSec = selectedPreset.workIntervalSec,
+                    restIntervalSec = selectedPreset.restIntervalSec,
+                    totalSets = selectedPreset.totalSets
+                )
+            }
+
+            activeExercises = if (selectedPreset.usesAllEnabledExercises) {
+                allEnabledExercises
+            } else {
+                val filtered = allEnabledExercises.filter { exercise ->
+                    selectedPreset.exerciseNames.any { presetName ->
+                        exercise.name.equals(presetName, ignoreCase = true)
+                    }
+                }
+                if (filtered.isNotEmpty()) filtered else allEnabledExercises
+            }
 
             var startSet = 1
             var pushUpsSets = 0

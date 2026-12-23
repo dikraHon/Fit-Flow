@@ -12,36 +12,34 @@ class CalculateXpUseCaseTest {
     @Test
     fun testFullWorkoutXpCalculation() {
         val workoutResult = WorkoutResult(
-            durationSeconds = 1800, // 1800 / 15 = 120 XP
+            durationSeconds = 1800,
             totalSets = 15,
-            completedSets = 15,     // Completion bonus -> 30 XP
-            totalPushUps = 75,      // 75 * 0.34 = 25 XP
-            totalCrunches = 75,     // 75 * 0.25 = 18 XP
-            totalPlankSeconds = 300, // 300 * 0.1 = 30 XP
-            bonusSeconds = 120      // 120 / 20 = 6 XP
+            completedSets = 15,
+            totalPushUps = 75,
+            totalCrunches = 75,
+            totalPlankSeconds = 300,
+            bonusSeconds = 120
         )
 
         val xp = calculateXpUseCase(workoutResult)
 
-        // Expected: 120 + 25 + 18 + 30 + 6 + 30 = 229 XP
         assertEquals(229, xp)
     }
 
     @Test
     fun testPartialWorkoutXpCalculation() {
         val workoutResult = WorkoutResult(
-            durationSeconds = 600, // 40 XP
+            durationSeconds = 600,
             totalSets = 15,
             completedSets = 5,
-            totalPushUps = 30,     // 10 XP
-            totalCrunches = 30,    // 7 XP
-            totalPlankSeconds = 60,// 6 XP
+            totalPushUps = 30,
+            totalCrunches = 30,
+            totalPlankSeconds = 60,
             bonusSeconds = 0
         )
 
         val xp = calculateXpUseCase(workoutResult)
 
-        // Expected: 40 + 10 + 7 + 6 = 63 XP
         assertEquals(63, xp)
     }
 }

@@ -39,14 +39,12 @@ android {
 }
 
 dependencies {
-    // Core modules
     implementation(project(":core:common"))
     implementation(project(":core:domain"))
     implementation(project(":core:data"))
     implementation(project(":core:designsystem"))
     implementation(project(":core:navigation"))
 
-    // Feature modules
     implementation(project(":feature:onboarding"))
     implementation(project(":feature:mainmenu"))
     implementation(project(":feature:timer"))
@@ -59,7 +57,6 @@ dependencies {
     implementation(libs.androidx.core.splashscreen)
     implementation(libs.androidx.lifecycle.runtime.ktx)
 
-    // Koin
     implementation(libs.koin.android)
     implementation(libs.koin.androidx.compose)
 

@@ -7,7 +7,7 @@ import androidx.compose.ui.graphics.Color
 
 private val FitFlowDarkColorScheme = darkColorScheme(
     primary = FitFlowColors.BrandAccent,
-    onPrimary = Color(0xFF031320),
+    onPrimary = FitFlowColors.OnPrimaryDark,
     secondary = FitFlowColors.BlueEnd,
     onSecondary = Color.White,
     tertiary = FitFlowColors.CyanStart,

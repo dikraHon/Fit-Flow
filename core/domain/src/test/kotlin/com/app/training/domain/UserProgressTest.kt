@@ -25,7 +25,6 @@ class UserProgressTest {
         val progressHalfLevelOne = UserProgress(totalXp = 500)
         assertEquals(0.5f, progressHalfLevelOne.progressPercentage, 0.01f)
 
-        // Level 2 threshold is 1000..2500 (span = 1500). At 1750 XP, span progress is 750 / 1500 = 0.5
         val progressHalfLevelTwo = UserProgress(totalXp = 1750)
         assertEquals(0.5f, progressHalfLevelTwo.progressPercentage, 0.01f)
     }

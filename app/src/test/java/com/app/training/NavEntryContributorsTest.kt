@@ -39,7 +39,7 @@ class NavEntryContributorsTest {
 
             navigator.navigate(ScreenNavKey.Settings)
             assertEquals(2, navigator.backStack.size)
-            navigator.navigate(ScreenNavKey.Settings) // duplicate guard
+            navigator.navigate(ScreenNavKey.Settings)
             assertEquals(2, navigator.backStack.size)
             navigator.navigateBack()
             assertEquals(listOf(ScreenNavKey.MainMenu), navigator.backStack.toList())

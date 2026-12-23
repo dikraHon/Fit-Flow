@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.app.training.core.common.time.TimeProvider
 import com.app.training.domain.model.UserProgress
 import com.app.training.domain.model.WorkoutResult
+import com.app.training.domain.usecase.GetUserProfileUseCase
 import com.app.training.domain.usecase.GetUserProgressUseCase
 import com.app.training.domain.usecase.GetWorkoutHistoryUseCase
 import com.app.training.domain.usecase.ResetAllProgressUseCase
@@ -23,6 +24,7 @@ data class DayActivity(
 )
 
 data class StatisticsUiState(
+    val userName: String = "",
     val userProgress: UserProgress = UserProgress(),
     val workoutHistory: List<WorkoutResult> = emptyList(),
     val totalWorkoutsCount: Int = 0,
@@ -35,6 +37,7 @@ data class StatisticsUiState(
 )
 
 class StatisticsViewModel(
+    getUserProfileUseCase: GetUserProfileUseCase,
     getUserProgressUseCase: GetUserProgressUseCase,
     getWorkoutHistoryUseCase: GetWorkoutHistoryUseCase,
     private val resetAllProgressUseCase: ResetAllProgressUseCase,
@@ -42,9 +45,10 @@ class StatisticsViewModel(
 ) : ViewModel() {
 
     val uiState: StateFlow<StatisticsUiState> = combine(
+        getUserProfileUseCase(),
         getUserProgressUseCase(),
         getWorkoutHistoryUseCase()
-    ) { progress, history ->
+    ) { profile, progress, history ->
         val totalCount = history.size
         val uniqueDays = history.map { timeProvider.toLocalDate(it.dateMillis) }.distinct().size
         val totalDuration = history.sumOf { it.durationSeconds }
@@ -54,6 +58,7 @@ class StatisticsViewModel(
         val weekly = calculateWeeklyActivity(history)
 
         StatisticsUiState(
+            userName = profile.name,
             userProgress = progress,
             workoutHistory = history,
             totalWorkoutsCount = totalCount,

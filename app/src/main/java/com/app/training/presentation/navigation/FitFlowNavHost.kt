@@ -86,7 +86,7 @@ fun FitFlowNavHost(
     }
 
     val selectedId = when (currentKey) {
-        ScreenNavKey.MainMenu, is ScreenNavKey.Timer -> ROUTE_MAIN_MENU
+        ScreenNavKey.MainMenu, is ScreenNavKey.Timer, is ScreenNavKey.WorkoutResult -> ROUTE_MAIN_MENU
         ScreenNavKey.Statistics -> ROUTE_STATISTICS
         ScreenNavKey.Settings -> ROUTE_SETTINGS
         ScreenNavKey.Onboarding -> ""

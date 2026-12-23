@@ -6,15 +6,18 @@ import com.app.training.domain.model.CustomExercise
 import com.app.training.domain.model.ReminderFrequency
 import com.app.training.domain.model.ReminderSettings
 import com.app.training.domain.model.UserProgress
+import com.app.training.domain.model.WorkoutPreset
 import com.app.training.domain.model.WorkoutSettings
 import com.app.training.domain.usecase.GetExercisesUseCase
 import com.app.training.domain.usecase.GetReminderSettingsUseCase
+import com.app.training.domain.usecase.GetSelectedWorkoutPresetUseCase
 import com.app.training.domain.usecase.GetSettingsUseCase
 import com.app.training.domain.usecase.GetTodayWorkoutsUseCase
 import com.app.training.domain.usecase.GetUserProfileUseCase
 import com.app.training.domain.usecase.GetUserProgressUseCase
+import com.app.training.domain.usecase.GetWorkoutPresetsUseCase
+import com.app.training.domain.usecase.SelectWorkoutPresetUseCase
 import com.app.training.domain.usecase.UpdateReminderSettingsUseCase
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -35,7 +38,7 @@ data class MainMenuUiState(
     val hasTrainedToday: Boolean = false,
     val completedSetsToday: Int = 0,
     val workoutCards: List<WorkoutCardUiModel> = emptyList(),
-    val selectedCardId: String = "full_workout",
+    val selectedCardId: String = WorkoutPreset.ID_FULL_WORKOUT,
     val reminderSettings: ReminderSettings = ReminderSettings()
 )
 
@@ -46,39 +49,44 @@ class MainMenuViewModel(
     getExercisesUseCase: GetExercisesUseCase,
     getSettingsUseCase: GetSettingsUseCase,
     getReminderSettingsUseCase: GetReminderSettingsUseCase,
-    private val updateReminderSettingsUseCase: UpdateReminderSettingsUseCase
+    private val updateReminderSettingsUseCase: UpdateReminderSettingsUseCase,
+    getWorkoutPresetsUseCase: GetWorkoutPresetsUseCase,
+    getSelectedWorkoutPresetUseCase: GetSelectedWorkoutPresetUseCase,
+    private val selectWorkoutPresetUseCase: SelectWorkoutPresetUseCase
 ) : ViewModel() {
 
-    private val selectedCardId = MutableStateFlow("full_workout")
-
-    private val coreFlow = combine(
+    private val profileAndWorkoutFlow = combine(
         getUserProfileUseCase(),
         getUserProgressUseCase(),
         getTodayWorkoutsUseCase(),
         getExercisesUseCase.getEnabled(),
         getSettingsUseCase()
     ) { profile, progress, todayWorkouts, enabledExercises, settings ->
-        val exercises = if (enabledExercises.isNotEmpty()) {
-            enabledExercises
-        } else {
-            CustomExercise.DEFAULT_EXERCISES
-        }
-        MainMenuUiState(
+        ProfileWorkoutSnapshot(
             userName = profile.name,
             userProgress = progress,
             hasTrainedToday = todayWorkouts.isNotEmpty(),
             completedSetsToday = todayWorkouts.sumOf { it.completedSets },
-            workoutCards = buildWorkoutCards(exercises, settings)
+            enabledExercises = enabledExercises.ifEmpty { CustomExercise.DEFAULT_EXERCISES },
+            settings = settings
         )
     }
 
     val uiState: StateFlow<MainMenuUiState> = combine(
-        coreFlow,
-        selectedCardId,
+        profileAndWorkoutFlow,
+        getWorkoutPresetsUseCase(),
+        getSelectedWorkoutPresetUseCase(),
         getReminderSettingsUseCase()
-    ) { state, selectedId, reminders ->
-        state.copy(
-            selectedCardId = selectedId,
+    ) { snapshot, presets, selectedPreset, reminders ->
+        MainMenuUiState(
+            userName = snapshot.userName,
+            userProgress = snapshot.userProgress,
+            hasTrainedToday = snapshot.hasTrainedToday,
+            completedSetsToday = snapshot.completedSetsToday,
+            workoutCards = presets.map { preset ->
+                toCardUiModel(preset, snapshot.enabledExercises, snapshot.settings)
+            },
+            selectedCardId = selectedPreset.id,
             reminderSettings = reminders
         )
     }.stateIn(
@@ -88,7 +96,9 @@ class MainMenuViewModel(
     )
 
     fun selectWorkoutCard(cardId: String) {
-        selectedCardId.value = cardId
+        viewModelScope.launch {
+            selectWorkoutPresetUseCase(cardId)
+        }
     }
 
     fun updateReminderSettings(frequency: ReminderFrequency, hour: Int, minute: Int) {
@@ -103,53 +113,46 @@ class MainMenuViewModel(
         }
     }
 
-    private fun buildWorkoutCards(
-        exercises: List<CustomExercise>,
+    private fun toCardUiModel(
+        preset: WorkoutPreset,
+        enabledExercises: List<CustomExercise>,
         settings: WorkoutSettings
-    ): List<WorkoutCardUiModel> {
-        val levelLabel = when {
-            settings.totalSets <= 9 -> "Начальный"
-            settings.totalSets <= 18 -> "Средний уровень"
-            else -> "Pro уровень"
-        }
-
-        val allSubtitle = exercises.take(3).joinToString(", ") { it.name }
-        val repExercises = exercises.filter { !it.isTimeBased }
-        val strengthSubtitle = if (repExercises.isNotEmpty()) {
-            repExercises.take(2).joinToString(", ") { it.name }
+    ): WorkoutCardUiModel {
+        val subtitle = if (preset.usesAllEnabledExercises) {
+            enabledExercises.take(3).joinToString(", ") { it.name }
         } else {
-            exercises.take(2).joinToString(", ") { it.name }
+            preset.exerciseNames.take(3).joinToString(", ")
         }
-
-        val focusExercise = exercises.firstOrNull { it.isTimeBased } ?: exercises.last()
-        val focusDuration = if (focusExercise.isTimeBased) {
-            "${focusExercise.targetValue} сек"
+        val durationSec = if (preset.usesAllEnabledExercises) {
+            settings.workIntervalSec
         } else {
-            "${settings.workIntervalSec} сек"
+            preset.workIntervalSec
+        }
+        val levelLabel = if (preset.usesAllEnabledExercises) {
+            when {
+                settings.totalSets <= 9 -> "Начальный"
+                settings.totalSets <= 18 -> "Средний уровень"
+                else -> "Pro уровень"
+            }
+        } else {
+            preset.levelLabel
         }
 
-        return listOf(
-            WorkoutCardUiModel(
-                id = "full_workout",
-                title = "Тренировка",
-                subtitle = allSubtitle,
-                durationText = "${settings.workIntervalSec} сек",
-                levelText = levelLabel
-            ),
-            WorkoutCardUiModel(
-                id = "basic_strength",
-                title = "Базовая силовая",
-                subtitle = strengthSubtitle,
-                durationText = "${settings.workIntervalSec} сек",
-                levelText = levelLabel
-            ),
-            WorkoutCardUiModel(
-                id = "focus_exercise",
-                title = focusExercise.name,
-                subtitle = focusExercise.targetText,
-                durationText = focusDuration,
-                levelText = levelLabel
-            )
+        return WorkoutCardUiModel(
+            id = preset.id,
+            title = preset.name,
+            subtitle = subtitle,
+            durationText = "$durationSec сек",
+            levelText = levelLabel
         )
     }
+
+    private data class ProfileWorkoutSnapshot(
+        val userName: String,
+        val userProgress: UserProgress,
+        val hasTrainedToday: Boolean,
+        val completedSetsToday: Int,
+        val enabledExercises: List<CustomExercise>,
+        val settings: WorkoutSettings
+    )
 }

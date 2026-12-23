@@ -11,12 +11,11 @@ val PurpleGrey40 = Color(0xFF625b71)
 val Pink40 = Color(0xFF7D5260)
 
 object FitFlowColors {
-    // Brand accent & gradient
     val CyanStart = Color(0xFF22E1FF)
     val BlueEnd = Color(0xFF2563EB)
     val BrandAccent = Color(0xFF38BDF8)
+    val OnPrimaryDark = Color(0xFF031320)
 
-    // Dark theme surfaces matching background_app
     val BackgroundDark = Color(0xFF040914)
     val SurfaceDark = Color(0xCC0D1A2D)
     val SurfaceVariantDark = Color(0x99132238)
@@ -24,12 +23,25 @@ object FitFlowColors {
     val InputBorder = Color(0xFF1F3A5C)
     val InputBorderFocused = Color(0xFF22D3EE)
 
-    // Text
+    val CardBackground = Color(0xCC021229)
+    val CardBackgroundDisabled = Color(0x80021229)
+    val CardBackgroundSelected = Color(0xE604172E)
+    val CardBackgroundSolid = Color(0xFF021229)
+    val CardBorder = Color(0xFF1A3557)
+    val CardAccentBorder = Color(0xFF3AABED)
+    val DialogBackground = Color(0xFF041428)
+    val DialogActionBg = Color(0xFF041A33)
+    val AvatarBadgeBg = Color(0xFF071E38)
+    val StepperButtonBg = Color(0xFF0A213F)
+    val SwitchUncheckedTrack = Color(0xFF0E233F)
+    val BarTrackInactive = Color(0xFF0E2545)
+    val SummaryCardBg = Color(0xCC041224)
+    val SummaryCardSelectedBg = Color(0xE6041428)
+
     val TextPrimary = Color(0xFFFFFFFF)
     val TextSecondary = Color(0xFFB4C5D8)
     val TextPlaceholder = Color(0xFF6B7F99)
 
-    // Drawer palette matching FitFlow menu mockup
     val DrawerStartDark = Color(0xFF020814)
     val DrawerMidNavy = Color(0xFF03193A)
     val DrawerEndBlue = Color(0xFF0052A6)
@@ -38,7 +50,34 @@ object FitFlowColors {
     val DrawerActiveContent = Color(0xFF22D3EE)
     val DrawerInactiveContent = Color(0xFF839BB5)
 
-    // Semantic workout colors
+    val TimerText = Color(0xFFEAF7FF)
+    val TimerTrack = Color(0xFF0A1D36)
+    val TimerTickInactive = Color(0xFF0E2340)
+    val TimerWorkStart = Color(0xFF22F0FF)
+    val TimerWorkMid = Color(0xFF1AA7FC)
+    val TimerWorkEnd = Color(0xFF2563EB)
+    val TimerRestStart = Color(0xFF6EF5B5)
+    val TimerRestEnd = Color(0xFF1CC95B)
+    val TimerCardBg = Color(0xCC061529)
+    val TimerIconBg = Color(0xFF071B33)
+    val TimerPillBg = Color(0xCC0A1C35)
+    val TimerSegmentInactive = Color(0xFF102A4B)
+    val TimerOutlineButtonBg = Color(0x99041326)
+    val RestFeedbackUnselectedBg = Color(0xCC0D1E36)
+    val RestSkipSelected = Color(0xFF283C5C)
+
+    val ResultBgStart = Color(0xFF020E1F)
+    val ResultBgEnd = Color(0xFF082135)
+    val CyanGlow = Color(0x9100EEFF)
+    val CyanGlowStrong = Color(0xBF00EEFF)
+    val CyanDivider = Color(0xFF00D0F3)
+
+    val TealAction = Color(0xFF007B8E)
+    val TealActionAlt = Color(0xFF007B93)
+    val WarningAmber = Color(0xFFF59E0B)
+    val DangerBorder = Color(0xFF8C4A60)
+    val DangerText = Color(0xFFD9788F)
+
     val ProgressBlue = Color(0xFF1E88E5)
     val RestGreen = Color(0xFF4CAF50)
     val ExerciseRed = Color(0xFFE53935)

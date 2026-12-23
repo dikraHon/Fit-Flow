@@ -10,7 +10,20 @@ import org.koin.core.qualifier.named
 import org.koin.dsl.module
 
 val mainMenuModule = module {
-    viewModel { MainMenuViewModel(get(), get(), get(), get(), get(), get(), get()) }
+    viewModel {
+        MainMenuViewModel(
+            getUserProfileUseCase = get(),
+            getUserProgressUseCase = get(),
+            getTodayWorkoutsUseCase = get(),
+            getExercisesUseCase = get(),
+            getSettingsUseCase = get(),
+            getReminderSettingsUseCase = get(),
+            updateReminderSettingsUseCase = get(),
+            getWorkoutPresetsUseCase = get(),
+            getSelectedWorkoutPresetUseCase = get(),
+            selectWorkoutPresetUseCase = get()
+        )
+    }
     single<NavEntryContributor>(named("mainMenu")) {
         val drawerController = get<AppDrawerController>()
         NavEntryContributor { navigator ->

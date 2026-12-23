@@ -10,7 +10,7 @@ import org.koin.core.qualifier.named
 import org.koin.dsl.module
 
 val statisticsModule = module {
-    viewModel { StatisticsViewModel(get(), get(), get(), get()) }
+    viewModel { StatisticsViewModel(get(), get(), get(), get(), get()) }
     single<NavEntryContributor>(named("statistics")) {
         val drawerController = get<AppDrawerController>()
         NavEntryContributor { navigator ->

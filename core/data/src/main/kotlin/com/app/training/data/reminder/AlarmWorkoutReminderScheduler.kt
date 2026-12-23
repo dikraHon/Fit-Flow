@@ -64,7 +64,6 @@ class AlarmWorkoutReminderScheduler(
                 pendingIntent
             )
         } catch (_: SecurityException) {
-            // Ignored on restricted devices
         }
     }
 

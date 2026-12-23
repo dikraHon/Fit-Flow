@@ -3,25 +3,15 @@ package com.app.training.ui.components
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -32,17 +22,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.app.training.ui.theme.FitFlowColors
 
-/**
- * Shared dark FitFlow dialog for configuring local workout reminder notifications.
- * frequencyIndex: 0 = Off, 1 = Daily, 2 = Every other day.
- */
 @Composable
 fun FitFlowReminderDialog(
     initialFrequencyIndex: Int,
@@ -59,7 +43,7 @@ fun FitFlowReminderDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = Color(0xFF041428),
+        containerColor = FitFlowColors.DialogBackground,
         shape = RoundedCornerShape(24.dp),
         title = {
             Text(
@@ -80,51 +64,11 @@ fun FitFlowReminderDialog(
                     fontSize = 13.5.sp
                 )
 
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    options.forEachIndexed { index, label ->
-                        val isSelected = selectedFrequency == index
-                        val shape = RoundedCornerShape(14.dp)
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clip(shape)
-                                .background(
-                                    color = if (isSelected) FitFlowColors.DrawerActiveBg else FitFlowColors.InputBackground,
-                                    shape = shape
-                                )
-                                .border(
-                                    width = if (isSelected) 1.2.dp else 1.dp,
-                                    color = if (isSelected) FitFlowColors.DrawerActiveBorder else FitFlowColors.InputBorder,
-                                    shape = shape
-                                )
-                                .clickable { selectedFrequency = index }
-                                .padding(horizontal = 16.dp, vertical = 12.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.SpaceBetween
-                        ) {
-                            Text(
-                                text = label,
-                                color = if (isSelected) FitFlowColors.DrawerActiveContent else FitFlowColors.TextPrimary,
-                                fontSize = 15.sp,
-                                fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal
-                            )
-                            Box(
-                                modifier = Modifier
-                                    .size(16.dp)
-                                    .clip(CircleShape)
-                                    .border(
-                                        width = 2.dp,
-                                        color = if (isSelected) FitFlowColors.CyanStart else FitFlowColors.InputBorder,
-                                        shape = CircleShape
-                                    )
-                                    .background(
-                                        if (isSelected) FitFlowColors.CyanStart else Color.Transparent,
-                                        CircleShape
-                                    )
-                            )
-                        }
-                    }
-                }
+                ReminderFrequencySelector(
+                    options = options,
+                    selectedIndex = selectedFrequency,
+                    onSelect = { selectedFrequency = it }
+                )
 
                 if (selectedFrequency != 0) {
                     Spacer(modifier = Modifier.height(2.dp))
@@ -188,52 +132,4 @@ fun FitFlowReminderDialog(
             }
         }
     )
-}
-
-@Composable
-private fun TimeUnitStepper(
-    value: String,
-    onDecrement: () -> Unit,
-    onIncrement: () -> Unit
-) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        IconButton(
-            onClick = onDecrement,
-            modifier = Modifier
-                .size(34.dp)
-                .clip(CircleShape)
-                .background(FitFlowColors.InputBorder.copy(alpha = 0.4f))
-        ) {
-            Icon(
-                imageVector = Icons.Default.Remove,
-                contentDescription = "Меньше",
-                tint = FitFlowColors.TextPrimary,
-                modifier = Modifier.size(18.dp)
-            )
-        }
-        Spacer(modifier = Modifier.width(8.dp))
-        Text(
-            text = value,
-            color = FitFlowColors.TextPrimary,
-            fontSize = 22.sp,
-            fontWeight = FontWeight.Bold,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.width(34.dp)
-        )
-        Spacer(modifier = Modifier.width(8.dp))
-        IconButton(
-            onClick = onIncrement,
-            modifier = Modifier
-                .size(34.dp)
-                .clip(CircleShape)
-                .background(FitFlowColors.InputBorder.copy(alpha = 0.4f))
-        ) {
-            Icon(
-                imageVector = Icons.Default.Add,
-                contentDescription = "Больше",
-                tint = FitFlowColors.TextPrimary,
-                modifier = Modifier.size(18.dp)
-            )
-        }
-    }
 }
