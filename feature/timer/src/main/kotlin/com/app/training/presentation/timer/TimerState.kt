@@ -7,7 +7,7 @@ data class TimerState(
     val settings: WorkoutSettings = WorkoutSettings(),
     val currentSet: Int = 1,
     val isWorkInterval: Boolean = true,
-    val currentExerciseName: String = "Отжимания",
+    val currentExerciseName: String = "Push-ups",
     val targetText: String = "",
     val nextExerciseText: String = "",
     val intervalRemainingSeconds: Int = 60,

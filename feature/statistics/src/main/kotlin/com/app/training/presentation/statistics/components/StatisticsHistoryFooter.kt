@@ -40,7 +40,7 @@ internal fun EmptyWorkoutHistoryCard() {
         contentAlignment = Alignment.Center
     ) {
         Text(
-            text = "Вы ещё не провели ни одной тренировки.\nНажмите «Начать тренировку» на главном экране!",
+            text = "You haven't completed any workouts yet.\nTap \"Start Workout\" on the home screen!",
             color = FitFlowColors.TextSecondary,
             fontSize = 14.sp,
             textAlign = TextAlign.Center
@@ -68,7 +68,7 @@ internal fun ResetProgressButton(
         )
         Spacer(modifier = Modifier.width(8.dp))
         Text(
-            text = "Сброс прогресса",
+            text = "Reset Progress",
             fontSize = 15.sp,
             fontWeight = FontWeight.Medium
         )

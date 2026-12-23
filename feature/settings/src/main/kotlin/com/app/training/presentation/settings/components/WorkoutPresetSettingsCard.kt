@@ -108,7 +108,7 @@ internal fun WorkoutPresetSettingsCard(
                     )
                     Spacer(modifier = Modifier.width(4.dp))
                     Text(
-                        text = "$durationSec сек • $setsCount подх.",
+                        text = "$durationSec sec • $setsCount sets",
                         color = FitFlowColors.TextSecondary,
                         fontSize = 11.5.sp
                     )
@@ -142,7 +142,7 @@ internal fun WorkoutPresetSettingsCard(
                 ) {
                     Icon(
                         imageVector = Icons.Default.Check,
-                        contentDescription = "Выбрано",
+                        contentDescription = "Selected",
                         tint = FitFlowColors.CyanStart,
                         modifier = Modifier.size(16.dp)
                     )
@@ -152,7 +152,7 @@ internal fun WorkoutPresetSettingsCard(
                 IconButton(onClick = onDelete, modifier = Modifier.size(34.dp)) {
                     Icon(
                         imageVector = Icons.Default.Delete,
-                        contentDescription = "Удалить карточку",
+                        contentDescription = "Delete preset",
                         tint = FitFlowColors.ExerciseRed,
                         modifier = Modifier.size(18.dp)
                     )

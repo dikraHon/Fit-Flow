@@ -33,13 +33,13 @@ internal fun SettingsTopBar(
         IconButton(onClick = onOpenMenu) {
             Icon(
                 imageVector = Icons.Outlined.Menu,
-                contentDescription = "Меню",
+                contentDescription = "Menu",
                 tint = FitFlowColors.BrandAccent
             )
         }
         Spacer(modifier = Modifier.width(6.dp))
         Text(
-            text = "Настройки",
+            text = "Settings",
             color = FitFlowColors.TextPrimary,
             fontSize = 20.sp,
             fontWeight = FontWeight.Bold

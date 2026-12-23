@@ -25,14 +25,14 @@ internal fun DeleteExerciseDialog(
         shape = RoundedCornerShape(22.dp),
         title = {
             Text(
-                text = "Удалить упражнение?",
+                text = "Delete Exercise?",
                 color = FitFlowColors.TextPrimary,
                 fontWeight = FontWeight.Bold
             )
         },
         text = {
             Text(
-                text = "Вы уверены, что хотите удалить «$exerciseName»?",
+                text = "Are you sure you want to delete \"$exerciseName\"?",
                 color = FitFlowColors.TextSecondary
             )
         },
@@ -41,7 +41,7 @@ internal fun DeleteExerciseDialog(
                 onClick = onConfirm,
                 colors = ButtonDefaults.buttonColors(containerColor = FitFlowColors.ExerciseRed)
             ) {
-                Text("Удалить", color = Color.White)
+                Text("Delete", color = Color.White)
             }
         },
         dismissButton = {
@@ -49,7 +49,7 @@ internal fun DeleteExerciseDialog(
                 onClick = onDismiss,
                 border = BorderStroke(1.dp, FitFlowColors.CardBorder)
             ) {
-                Text("Отмена", color = FitFlowColors.TextSecondary)
+                Text("Cancel", color = FitFlowColors.TextSecondary)
             }
         }
     )

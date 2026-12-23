@@ -89,7 +89,7 @@ class TimerViewModel(
 
                     val pushUpsCount = settings.pushUpsCount.coerceAtLeast(1)
                     val crunchesCount = settings.crunchesCount.coerceAtLeast(1)
-                    val plankExercise = activeExercises.firstOrNull { it.name.contains("планка", ignoreCase = true) }
+                    val plankExercise = activeExercises.firstOrNull { it.name.contains("plank", ignoreCase = true) }
                     val plankDurationSec = (plankExercise?.targetValue ?: settings.plankDurationSec).coerceAtLeast(1)
 
                     pushUpsSets = todayWorkouts.sumOf { it.totalPushUps / pushUpsCount }
@@ -260,9 +260,9 @@ class TimerViewModel(
         if (state.isWorkInterval) {
             val completedExercise = getExerciseForSet(state.currentSet)
             when {
-                completedExercise.name.contains("Отжимания", ignoreCase = true) -> pushUpsSets++
-                completedExercise.name.contains("Скручивания", ignoreCase = true) -> crunchesSets++
-                completedExercise.name.contains("Планка", ignoreCase = true) -> plankSets++
+                completedExercise.name.contains("Push-ups", ignoreCase = true) -> pushUpsSets++
+                completedExercise.name.contains("Crunches", ignoreCase = true) -> crunchesSets++
+                completedExercise.name.contains("Plank", ignoreCase = true) -> plankSets++
             }
 
             val nextExercise = getExerciseForSet(state.currentSet + 1)
@@ -273,10 +273,10 @@ class TimerViewModel(
             _uiState.update {
                 it.copy(
                     isWorkInterval = false,
-                    currentExerciseName = "Отдых",
+                    currentExerciseName = "Rest",
                     lastExerciseCompletedName = completedExercise.name,
                     currentRestExerciseCompleted = true,
-                    targetText = "Отдых перед ${nextExercise.name}",
+                    targetText = "Rest before ${nextExercise.name}",
                     nextExerciseText = getNextExerciseText(it.currentSet, settings),
                     intervalRemainingSeconds = restDuration,
                     intervalTotalSeconds = restDuration,
@@ -323,7 +323,7 @@ class TimerViewModel(
         val totalPushUps = state.completedPushUpsSets * state.settings.pushUpsCount
         val totalCrunches = state.completedCrunchesSets * state.settings.crunchesCount
 
-        val plankExercise = activeExercises.firstOrNull { it.name.contains("планка", ignoreCase = true) }
+        val plankExercise = activeExercises.firstOrNull { it.name.contains("plank", ignoreCase = true) }
         val plankSecPerSet = plankExercise?.targetValue ?: state.settings.plankDurationSec
         val totalPlankSec = state.completedPlankSets * plankSecPerSet
 
@@ -352,9 +352,9 @@ class TimerViewModel(
 
     private fun getNextExerciseText(currentSet: Int, settings: WorkoutSettings): String {
         val nextSet = currentSet + 1
-        if (nextSet > settings.totalSets) return "Завершение тренировки"
+        if (nextSet > settings.totalSets) return "Finish workout"
         val nextExercise = getExerciseForSet(nextSet)
-        return "Далее: ${nextExercise.name} (${nextExercise.targetText})"
+        return "Next: ${nextExercise.name} (${nextExercise.targetText})"
     }
 
     override fun onCleared() {

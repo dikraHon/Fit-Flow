@@ -1,13 +1,13 @@
 package com.app.training.domain.model
 
 enum class ExerciseType(
-    val titleRu: String,
+    val title: String,
     val isRepetitionBased: Boolean
 ) {
-    PUSH_UPS("Отжимания", true),
-    CRUNCHES("Скручивания", true),
-    PLANK("Планка", false),
-    REST("Отдых", false);
+    PUSH_UPS("Push-ups", true),
+    CRUNCHES("Crunches", true),
+    PLANK("Plank", false),
+    REST("Rest", false);
 
     companion object {
         fun forSet(setIndex: Int): ExerciseType {

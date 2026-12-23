@@ -28,14 +28,14 @@ internal fun TodayWorkoutChoiceDialog(
         textContentColor = FitFlowColors.TextSecondary,
         title = {
             Text(
-                text = "Тренировка за сегодня",
+                text = "Today's Workout",
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold
             )
         },
         text = {
             Text(
-                text = "Вы сегодня уже тренировались (выполнено подходов: $completedSetsToday). Хотите продолжить или начать новую?",
+                text = "You've already worked out today (sets completed: $completedSetsToday). Would you like to continue or start a new one?",
                 fontSize = 14.sp
             )
         },
@@ -49,7 +49,7 @@ internal fun TodayWorkoutChoiceDialog(
                 )
             ) {
                 Text(
-                    text = "Продолжить",
+                    text = "Continue",
                     fontWeight = FontWeight.SemiBold
                 )
             }
@@ -61,7 +61,7 @@ internal fun TodayWorkoutChoiceDialog(
                 border = BorderStroke(1.dp, FitFlowColors.InputBorder)
             ) {
                 Text(
-                    text = "Новая тренировка",
+                    text = "New Workout",
                     color = FitFlowColors.BrandAccent
                 )
             }

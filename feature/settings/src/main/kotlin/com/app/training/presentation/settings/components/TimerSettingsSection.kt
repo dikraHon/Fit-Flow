@@ -33,7 +33,7 @@ internal fun TimerSettingsSection(
     onUpdateTotalSets: (Int) -> Unit
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        SectionHeader(title = "Таймер и подходы")
+        SectionHeader(title = "Timer & Sets")
 
         val timerCardShape = RoundedCornerShape(18.dp)
         Column(
@@ -46,27 +46,27 @@ internal fun TimerSettingsSection(
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             SettingStepperRow(
-                title = "Интервал работы",
-                valueText = "${settings.workIntervalSec} сек",
+                title = "Work interval",
+                valueText = "${settings.workIntervalSec} sec",
                 onDecrement = { onUpdateWorkInterval(settings.workIntervalSec - 5) },
                 onIncrement = { onUpdateWorkInterval(settings.workIntervalSec + 5) }
             )
             SettingStepperRow(
-                title = "Интервал отдыха",
-                valueText = "${settings.restIntervalSec} сек",
+                title = "Rest interval",
+                valueText = "${settings.restIntervalSec} sec",
                 onDecrement = { onUpdateRestInterval(settings.restIntervalSec - 5) },
                 onIncrement = { onUpdateRestInterval(settings.restIntervalSec + 5) }
             )
             SettingStepperRow(
-                title = "Количество подходов",
-                valueText = "${settings.totalSets} подх.",
+                title = "Total sets",
+                valueText = "${settings.totalSets} sets",
                 onDecrement = { onUpdateTotalSets(settings.totalSets - 1) },
                 onIncrement = { onUpdateTotalSets(settings.totalSets + 1) }
             )
         }
 
         Text(
-            text = "Быстрый выбор длительности",
+            text = "Quick duration preset",
             color = FitFlowColors.TextSecondary,
             fontSize = 13.sp,
             fontWeight = FontWeight.Medium
@@ -76,7 +76,7 @@ internal fun TimerSettingsSection(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            listOf(15 to "30 мин", 20 to "40 мин", 25 to "50 мин", 30 to "60 мин").forEach { (sets, label) ->
+            listOf(15 to "30 min", 20 to "40 min", 25 to "50 min", 30 to "60 min").forEach { (sets, label) ->
                 val isSelected = settings.totalSets == sets
                 val chipShape = RoundedCornerShape(12.dp)
                 Box(
@@ -124,13 +124,13 @@ internal fun TimerSettingsSection(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
-                text = "Общее время тренировки",
+                text = "Total workout duration",
                 color = FitFlowColors.TextSecondary,
                 fontSize = 13.sp
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "$totalMinutes мин ($totalSeconds сек)",
+                text = "$totalMinutes min ($totalSeconds sec)",
                 color = FitFlowColors.BrandAccent,
                 fontSize = 22.sp,
                 fontWeight = FontWeight.Bold

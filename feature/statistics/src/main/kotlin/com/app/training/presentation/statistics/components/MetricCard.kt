@@ -80,5 +80,5 @@ internal fun StatSubItem(title: String, value: String) {
 internal fun formatDuration(seconds: Int): String {
     val mins = seconds / 60
     val secs = seconds % 60
-    return if (mins > 0) "${mins}м ${secs}с" else "${secs}с"
+    return if (mins > 0) "${mins}m ${secs}s" else "${secs}s"
 }

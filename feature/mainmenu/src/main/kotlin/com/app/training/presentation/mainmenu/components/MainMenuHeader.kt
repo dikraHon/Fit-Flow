@@ -40,14 +40,14 @@ internal fun MainMenuGreeting(userName: String) {
             .padding(horizontal = 20.dp)
     ) {
         Text(
-            text = if (userName.isNotBlank()) "Привет, $userName!" else "Привет!",
+            text = if (userName.isNotBlank()) "Hi, $userName!" else "Hi!",
             color = FitFlowColors.TextPrimary,
             fontSize = 25.sp,
             fontWeight = FontWeight.Bold
         )
         Spacer(modifier = Modifier.height(4.dp))
         Text(
-            text = "Давай сегодня сделаем шаг к твоей цели!",
+            text = "Let's take a step toward your goal today!",
             color = FitFlowColors.TextSecondary,
             fontSize = 14.sp,
             lineHeight = 19.sp
@@ -91,7 +91,7 @@ internal fun MainMenuLevelCard(
         ) {
             Icon(
                 imageVector = Icons.Default.Star,
-                contentDescription = "Уровень",
+                contentDescription = "Level",
                 tint = Color.White,
                 modifier = Modifier.size(25.dp)
             )
@@ -101,7 +101,7 @@ internal fun MainMenuLevelCard(
 
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                text = "Уровень ${userProgress.level}",
+                text = "Level ${userProgress.level}",
                 color = FitFlowColors.TextPrimary,
                 fontSize = 16.sp,
                 fontWeight = FontWeight.SemiBold
@@ -143,7 +143,7 @@ internal fun MainMenuLevelCard(
                     fontSize = 11.sp
                 )
                 Text(
-                    text = "${userProgress.nextLevelXp} XP до уровня ${userProgress.level + 1}",
+                    text = "${userProgress.nextLevelXp} XP to Level ${userProgress.level + 1}",
                     color = FitFlowColors.TextSecondary.copy(alpha = 0.85f),
                     fontSize = 11.sp
                 )

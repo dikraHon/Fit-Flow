@@ -75,14 +75,14 @@ internal fun WorkoutResultCard(
             Spacer(modifier = Modifier.width(12.dp))
             Column {
                 Text(
-                    text = "Тренировка окончена!",
+                    text = "Workout Complete!",
                     color = FitFlowColors.TextPrimary,
                     fontSize = 20.sp,
                     fontWeight = FontWeight.Bold
                 )
                 Spacer(modifier = Modifier.height(3.dp))
                 Text(
-                    text = "Отличная работа! Ты становишься\nсильнее с каждым днём.",
+                    text = "Great job! You are getting\nstronger every single day.",
                     color = FitFlowColors.TextSecondary,
                     fontSize = 12.5.sp,
                     lineHeight = 16.sp
@@ -101,7 +101,7 @@ internal fun WorkoutResultCard(
         Spacer(modifier = Modifier.height(18.dp))
 
         FitFlowGradientButton(
-            text = "Отлично!",
+            text = "Awesome!",
             onClick = onDismiss,
             modifier = Modifier.height(48.dp)
         )

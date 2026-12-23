@@ -40,9 +40,9 @@ internal fun RestFeedbackSection(
     ) {
         Text(
             text = if (exerciseName.isNotBlank()) {
-                "Результат: $exerciseName"
+                "Result: $exerciseName"
             } else {
-                "Результат тренировки:"
+                "Exercise result:"
             },
             color = FitFlowColors.TextSecondary,
             fontSize = 16.sp,
@@ -81,7 +81,7 @@ internal fun RestFeedbackSection(
                 )
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
-                    text = "Выполнено",
+                    text = "Done",
                     color = if (isCompleted) Color.White else FitFlowColors.TextSecondary,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Medium
@@ -115,7 +115,7 @@ internal fun RestFeedbackSection(
                 )
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
-                    text = "Не выполнено",
+                    text = "Missed",
                     color = if (!isCompleted) Color.White else FitFlowColors.TextSecondary,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Medium

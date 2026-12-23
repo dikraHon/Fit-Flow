@@ -99,7 +99,7 @@ fun StatisticsScreen(
             item {
                 Spacer(modifier = Modifier.height(2.dp))
                 Text(
-                    text = "История тренировок (${state.workoutHistory.size})",
+                    text = "Workout History (${state.workoutHistory.size})",
                     color = FitFlowColors.TextPrimary,
                     fontSize = 16.sp,
                     fontWeight = FontWeight.SemiBold

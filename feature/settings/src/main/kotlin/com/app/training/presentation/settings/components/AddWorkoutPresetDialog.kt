@@ -54,8 +54,8 @@ internal fun AddWorkoutPresetDialog(
     }
     var workSec by remember { mutableIntStateOf(defaultWorkSec) }
     var totalSets by remember { mutableIntStateOf(defaultTotalSets) }
-    var level by remember { mutableStateOf("Средний уровень") }
-    val levels = listOf("Начальный", "Средний уровень", "Pro уровень")
+    var level by remember { mutableStateOf("Intermediate") }
+    val levels = listOf("Beginner", "Intermediate", "Pro")
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -63,7 +63,7 @@ internal fun AddWorkoutPresetDialog(
         shape = RoundedCornerShape(22.dp),
         title = {
             Text(
-                text = "Новая карточка тренировки",
+                text = "New Workout Preset",
                 color = FitFlowColors.TextPrimary,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold
@@ -79,11 +79,11 @@ internal fun AddWorkoutPresetDialog(
                 FitFlowTextField(
                     value = name,
                     onValueChange = { name = it },
-                    placeholder = "Например: Утренний пресс"
+                    placeholder = "e.g. Morning Abs"
                 )
 
                 Text(
-                    text = "Упражнения в тренировке:",
+                    text = "Exercises in workout:",
                     color = FitFlowColors.TextSecondary,
                     fontSize = 12.5.sp
                 )
@@ -120,21 +120,21 @@ internal fun AddWorkoutPresetDialog(
                 }
 
                 SettingStepperRow(
-                    title = "Работа (сек)",
-                    valueText = "$workSec сек",
+                    title = "Work (sec)",
+                    valueText = "$workSec sec",
                     onDecrement = { workSec = (workSec - 5).coerceAtLeast(10) },
                     onIncrement = { workSec = (workSec + 5).coerceAtMost(300) }
                 )
 
                 SettingStepperRow(
-                    title = "Подходы",
-                    valueText = "$totalSets подх.",
+                    title = "Sets",
+                    valueText = "$totalSets sets",
                     onDecrement = { totalSets = (totalSets - 1).coerceAtLeast(1) },
                     onIncrement = { totalSets = (totalSets + 1).coerceAtMost(50) }
                 )
 
                 Text(
-                    text = "Уровень сложности:",
+                    text = "Difficulty level:",
                     color = FitFlowColors.TextSecondary,
                     fontSize = 12.5.sp
                 )
@@ -160,7 +160,7 @@ internal fun AddWorkoutPresetDialog(
                             contentAlignment = Alignment.Center
                         ) {
                             Text(
-                                text = lvl.replace(" уровень", ""),
+                                text = lvl,
                                 color = if (isSel) FitFlowColors.CyanStart else FitFlowColors.TextSecondary,
                                 fontSize = 11.5.sp,
                                 maxLines = 1
@@ -172,7 +172,7 @@ internal fun AddWorkoutPresetDialog(
         },
         confirmButton = {
             FitFlowGradientButton(
-                text = "Сохранить",
+                text = "Save",
                 onClick = {
                     onConfirm(name, selectedExercises.toList(), workSec, totalSets, level)
                 },
@@ -187,7 +187,7 @@ internal fun AddWorkoutPresetDialog(
                 shape = RoundedCornerShape(14.dp),
                 border = BorderStroke(1.dp, FitFlowColors.CardBorder)
             ) {
-                Text("Отмена", color = FitFlowColors.TextSecondary)
+                Text("Cancel", color = FitFlowColors.TextSecondary)
             }
         }
     )

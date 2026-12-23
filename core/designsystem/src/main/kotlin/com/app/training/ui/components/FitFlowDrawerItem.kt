@@ -78,7 +78,7 @@ internal fun FitFlowDrawerHeader() {
                 lineHeight = 32.sp
             )
             Text(
-                text = "Твой путь к лучшей версии",
+                text = "Your path to a better version",
                 color = FitFlowColors.TextSecondary.copy(alpha = 0.85f),
                 fontSize = 11.5.sp
             )

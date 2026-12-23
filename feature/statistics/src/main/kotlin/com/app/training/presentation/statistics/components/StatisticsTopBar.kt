@@ -38,13 +38,13 @@ internal fun StatisticsTopBar(
             IconButton(onClick = onOpenMenu) {
                 Icon(
                     imageVector = Icons.Outlined.Menu,
-                    contentDescription = "Меню",
+                    contentDescription = "Menu",
                     tint = FitFlowColors.BrandAccent
                 )
             }
             Spacer(modifier = Modifier.width(6.dp))
             Text(
-                text = "Статистика",
+                text = "Statistics",
                 color = FitFlowColors.TextPrimary,
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold
@@ -54,7 +54,7 @@ internal fun StatisticsTopBar(
         IconButton(onClick = onResetClick) {
             Icon(
                 imageVector = Icons.Default.DeleteForever,
-                contentDescription = "Сбросить прогресс",
+                contentDescription = "Reset progress",
                 tint = FitFlowColors.DangerText
             )
         }

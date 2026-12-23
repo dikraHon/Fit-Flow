@@ -76,7 +76,7 @@ internal fun ExerciseRow(
                 Spacer(modifier = Modifier.width(8.dp))
 
                 Text(
-                    text = if (exercise.isEnabled) "Активно" else "Отключено",
+                    text = if (exercise.isEnabled) "Active" else "Disabled",
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = if (exercise.isEnabled) FitFlowColors.RestGreen else FitFlowColors.TextPlaceholder
@@ -103,7 +103,7 @@ internal fun ExerciseRow(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
-            SmallCircleStepperButton(icon = Icons.Default.Remove, contentDescription = "Уменьшить", onClick = onDecrement)
+            SmallCircleStepperButton(icon = Icons.Default.Remove, contentDescription = "Decrease", onClick = onDecrement)
             Text(
                 text = "${exercise.targetValue}",
                 color = FitFlowColors.TextPrimary,
@@ -112,13 +112,13 @@ internal fun ExerciseRow(
                 modifier = Modifier.width(34.dp),
                 textAlign = TextAlign.Center
             )
-            SmallCircleStepperButton(icon = Icons.Default.Add, contentDescription = "Увеличить", onClick = onIncrement)
+            SmallCircleStepperButton(icon = Icons.Default.Add, contentDescription = "Increase", onClick = onIncrement)
 
             if (!exercise.isDefault) {
                 IconButton(onClick = onDelete, modifier = Modifier.size(32.dp)) {
                     Icon(
                         imageVector = Icons.Default.Delete,
-                        contentDescription = "Удалить",
+                        contentDescription = "Delete",
                         tint = FitFlowColors.ExerciseRed,
                         modifier = Modifier.size(18.dp)
                     )

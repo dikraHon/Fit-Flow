@@ -24,10 +24,10 @@ class WorkoutReminderNotifier(
         if (manager.getNotificationChannel(CHANNEL_ID) == null) {
             val channel = NotificationChannel(
                 CHANNEL_ID,
-                "Напоминания о тренировках",
+                "Workout reminders",
                 NotificationManager.IMPORTANCE_DEFAULT
             ).apply {
-                description = "Локальные напоминания FitFlow о следующей тренировке"
+                description = "Local FitFlow reminders for your next workout"
             }
             manager.createNotificationChannel(channel)
         }
@@ -56,8 +56,8 @@ class WorkoutReminderNotifier(
 
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(config.smallIconResId)
-            .setContentTitle("Время тренировки в FitFlow!")
-            .setContentText("Сделай сегодня шаг к своей цели — начни тренировку.")
+            .setContentTitle("Time to work out with FitFlow!")
+            .setContentText("Take a step toward your goal today — start your workout.")
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
             .setAutoCancel(true)
             .apply {

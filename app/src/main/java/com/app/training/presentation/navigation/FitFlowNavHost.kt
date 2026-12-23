@@ -69,17 +69,17 @@ fun FitFlowNavHost(
         listOf(
             FitFlowDrawerItem(
                 id = ROUTE_MAIN_MENU,
-                label = "Тренировка",
+                label = "Workout",
                 icon = Icons.Outlined.Home
             ),
             FitFlowDrawerItem(
                 id = ROUTE_STATISTICS,
-                label = "Статистика",
+                label = "Statistics",
                 icon = Icons.Outlined.BarChart
             ),
             FitFlowDrawerItem(
                 id = ROUTE_SETTINGS,
-                label = "Настройки",
+                label = "Settings",
                 icon = Icons.Outlined.Settings
             )
         )

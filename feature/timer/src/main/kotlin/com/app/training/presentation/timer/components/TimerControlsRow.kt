@@ -32,7 +32,7 @@ internal fun TimerControlsRow(
         horizontalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         FitFlowGradientButton(
-            text = if (isPaused) "Старт" else "Пауза",
+            text = if (isPaused) "Start" else "Pause",
             onClick = onTogglePause,
             modifier = Modifier
                 .weight(1f)
@@ -67,7 +67,7 @@ private fun TimerOutlinedNextButton(
         contentAlignment = Alignment.Center
     ) {
         Text(
-            text = "Далее",
+            text = "Next",
             color = FitFlowColors.TextPrimary,
             fontSize = 17.sp,
             fontWeight = FontWeight.Medium

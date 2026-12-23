@@ -118,7 +118,7 @@ internal fun SettingStepperRow(
         ) {
             SmallCircleStepperButton(
                 icon = Icons.Default.Remove,
-                contentDescription = "Уменьшить",
+                contentDescription = "Decrease",
                 onClick = onDecrement
             )
             Text(
@@ -131,7 +131,7 @@ internal fun SettingStepperRow(
             )
             SmallCircleStepperButton(
                 icon = Icons.Default.Add,
-                contentDescription = "Увеличить",
+                contentDescription = "Increase",
                 onClick = onIncrement
             )
         }

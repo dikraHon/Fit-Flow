@@ -130,9 +130,9 @@ class MainMenuViewModel(
         }
         val levelLabel = if (preset.usesAllEnabledExercises) {
             when {
-                settings.totalSets <= 9 -> "Начальный"
-                settings.totalSets <= 18 -> "Средний уровень"
-                else -> "Pro уровень"
+                settings.totalSets <= 9 -> "Beginner"
+                settings.totalSets <= 18 -> "Intermediate"
+                else -> "Pro"
             }
         } else {
             preset.levelLabel
@@ -142,7 +142,7 @@ class MainMenuViewModel(
             id = preset.id,
             title = preset.name,
             subtitle = subtitle,
-            durationText = "$durationSec сек",
+            durationText = "$durationSec sec",
             levelText = levelLabel
         )
     }

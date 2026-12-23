@@ -39,7 +39,7 @@ fun FitFlowReminderDialog(
     var hour by remember { mutableIntStateOf(initialHour.coerceIn(0, 23)) }
     var minute by remember { mutableIntStateOf(initialMinute.coerceIn(0, 59)) }
 
-    val options = remember { listOf("Выкл", "Каждый день", "Через день") }
+    val options = remember { listOf("Off", "Every day", "Every other day") }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -47,7 +47,7 @@ fun FitFlowReminderDialog(
         shape = RoundedCornerShape(24.dp),
         title = {
             Text(
-                text = "Напоминания",
+                text = "Reminders",
                 color = FitFlowColors.TextPrimary,
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold
@@ -59,7 +59,7 @@ fun FitFlowReminderDialog(
                 verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
                 Text(
-                    text = "Выбери, как часто напоминать о тренировке:",
+                    text = "Choose how often to be reminded about workouts:",
                     color = FitFlowColors.TextSecondary,
                     fontSize = 13.5.sp
                 )
@@ -73,7 +73,7 @@ fun FitFlowReminderDialog(
                 if (selectedFrequency != 0) {
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
-                        text = "Время напоминания",
+                        text = "Reminder time",
                         color = FitFlowColors.TextSecondary,
                         fontSize = 13.sp
                     )
@@ -114,7 +114,7 @@ fun FitFlowReminderDialog(
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 FitFlowGradientButton(
-                    text = "Сохранить",
+                    text = "Save",
                     onClick = { onSave(selectedFrequency, hour, minute) },
                     modifier = Modifier.height(48.dp)
                 )
@@ -125,7 +125,7 @@ fun FitFlowReminderDialog(
                     border = BorderStroke(1.dp, FitFlowColors.InputBorder)
                 ) {
                     Text(
-                        text = "Отмена",
+                        text = "Cancel",
                         color = FitFlowColors.TextSecondary
                     )
                 }

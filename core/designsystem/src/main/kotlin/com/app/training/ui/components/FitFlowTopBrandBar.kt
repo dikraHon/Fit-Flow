@@ -50,7 +50,7 @@ fun FitFlowTopBrandBar(
             IconButton(onClick = onMenuClick) {
                 Icon(
                     imageVector = Icons.Outlined.Menu,
-                    contentDescription = "Меню",
+                    contentDescription = "Menu",
                     tint = FitFlowColors.BrandAccent
                 )
             }
@@ -97,7 +97,7 @@ fun FitFlowTopBrandBar(
                 IconButton(onClick = onNotificationsClick) {
                     Icon(
                         imageVector = Icons.Outlined.Notifications,
-                        contentDescription = "Уведомления",
+                        contentDescription = "Notifications",
                         tint = FitFlowColors.BrandAccent
                     )
                 }

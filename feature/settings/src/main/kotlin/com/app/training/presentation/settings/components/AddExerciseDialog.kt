@@ -42,7 +42,7 @@ internal fun AddExerciseDialog(
         shape = RoundedCornerShape(22.dp),
         title = {
             Text(
-                text = "Новое упражнение",
+                text = "New Exercise",
                 color = FitFlowColors.TextPrimary,
                 fontSize = 19.sp,
                 fontWeight = FontWeight.Bold
@@ -56,11 +56,11 @@ internal fun AddExerciseDialog(
                 FitFlowTextField(
                     value = name,
                     onValueChange = { name = it },
-                    placeholder = "Например: Приседания"
+                    placeholder = "e.g. Squats"
                 )
 
                 Text(
-                    text = "Тип цели:",
+                    text = "Target type:",
                     color = FitFlowColors.TextSecondary,
                     fontSize = 13.sp
                 )
@@ -81,7 +81,7 @@ internal fun AddExerciseDialog(
                                 unselectedColor = FitFlowColors.TextSecondary
                             )
                         )
-                        Text("Повторения", color = FitFlowColors.TextPrimary, fontSize = 13.5.sp)
+                        Text("Reps", color = FitFlowColors.TextPrimary, fontSize = 13.5.sp)
                     }
 
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -96,12 +96,12 @@ internal fun AddExerciseDialog(
                                 unselectedColor = FitFlowColors.TextSecondary
                             )
                         )
-                        Text("Секунды", color = FitFlowColors.TextPrimary, fontSize = 13.5.sp)
+                        Text("Seconds", color = FitFlowColors.TextPrimary, fontSize = 13.5.sp)
                     }
                 }
 
                 SettingStepperRow(
-                    title = if (isRepetitions) "Повторений:" else "Секунд:",
+                    title = if (isRepetitions) "Reps:" else "Seconds:",
                     valueText = "$targetValue",
                     onDecrement = {
                         val step = if (isRepetitions) 1 else 5
@@ -116,7 +116,7 @@ internal fun AddExerciseDialog(
         },
         confirmButton = {
             FitFlowGradientButton(
-                text = "Добавить",
+                text = "Add",
                 onClick = { onConfirm(name, isRepetitions, targetValue) },
                 enabled = name.isNotBlank(),
                 modifier = Modifier.height(46.dp)
@@ -129,7 +129,7 @@ internal fun AddExerciseDialog(
                 shape = RoundedCornerShape(14.dp),
                 border = BorderStroke(1.dp, FitFlowColors.CardBorder)
             ) {
-                Text("Отмена", color = FitFlowColors.TextSecondary)
+                Text("Cancel", color = FitFlowColors.TextSecondary)
             }
         }
     )

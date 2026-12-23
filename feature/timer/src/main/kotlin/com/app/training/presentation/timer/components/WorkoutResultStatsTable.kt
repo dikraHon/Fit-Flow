@@ -38,7 +38,7 @@ internal fun WorkoutResultStatsTable(
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         Text(
-            text = "Статистика",
+            text = "Statistics",
             color = FitFlowColors.TextPrimary,
             fontSize = 15.sp,
             fontWeight = FontWeight.SemiBold,
@@ -46,19 +46,19 @@ internal fun WorkoutResultStatsTable(
             modifier = Modifier.fillMaxWidth()
         )
         Spacer(modifier = Modifier.height(4.dp))
-        ResultRow("Время тренировки", formatTime(result.durationSeconds))
-        ResultRow("Выполнено подходов", "${result.completedSets}/${result.totalSets}")
-        ResultRow("Отжимания", "${result.totalPushUps}")
-        ResultRow("Скручивания", "${result.totalCrunches}")
+        ResultRow("Workout time", formatTime(result.durationSeconds))
+        ResultRow("Sets completed", "${result.completedSets}/${result.totalSets}")
+        ResultRow("Push-ups", "${result.totalPushUps}")
+        ResultRow("Crunches", "${result.totalCrunches}")
         ResultRow(
-            "Планка",
-            "${result.totalPlankSeconds} сек",
+            "Plank",
+            "${result.totalPlankSeconds} sec",
             showDivider = result.bonusSeconds > 0
         )
         if (result.bonusSeconds > 0) {
             ResultRow(
-                "Бонус за пропуск",
-                "+${result.bonusSeconds / 60} мин (+${result.bonusSeconds / 20} XP)",
+                "Skip bonus",
+                "+${result.bonusSeconds / 60} min (+${result.bonusSeconds / 20} XP)",
                 showDivider = false
             )
         }

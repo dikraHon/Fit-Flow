@@ -82,9 +82,9 @@ internal fun TimerScreenContent(
 
     val nextBannerText = if (state.isWorkInterval) {
         if (state.currentSet >= state.settings.totalSets) {
-            "Далее: Завершение тренировки"
+            "Next: Finish workout"
         } else {
-            "Далее отдых ${formatRestDuration(state.settings.restIntervalSec)}"
+            "Next: Rest ${formatRestDuration(state.settings.restIntervalSec)}"
         }
     } else {
         state.nextExerciseText.ifBlank { state.targetText }
@@ -119,7 +119,7 @@ internal fun TimerScreenContent(
             FitFlowCircularTimer(
                 progress = intervalProgress,
                 timeText = formatTime(state.intervalRemainingSeconds),
-                subtitle = if (state.isWorkInterval) state.currentExerciseName else "ОТДЫХ",
+                subtitle = if (state.isWorkInterval) state.currentExerciseName else "REST",
                 isRest = !state.isWorkInterval,
                 size = 230.dp
             )

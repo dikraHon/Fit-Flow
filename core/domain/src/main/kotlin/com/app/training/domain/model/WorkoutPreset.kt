@@ -7,7 +7,7 @@ data class WorkoutPreset(
     val workIntervalSec: Int = 60,
     val restIntervalSec: Int = 60,
     val totalSets: Int = 15,
-    val levelLabel: String = "Средний уровень",
+    val levelLabel: String = "Intermediate",
     val isDefault: Boolean = false
 ) {
     val usesAllEnabledExercises: Boolean
@@ -21,32 +21,32 @@ data class WorkoutPreset(
         val DEFAULT_PRESETS = listOf(
             WorkoutPreset(
                 id = ID_FULL_WORKOUT,
-                name = "Тренировка",
+                name = "Workout",
                 exerciseNames = emptyList(),
                 workIntervalSec = 60,
                 restIntervalSec = 60,
                 totalSets = 15,
-                levelLabel = "Средний уровень",
+                levelLabel = "Intermediate",
                 isDefault = true
             ),
             WorkoutPreset(
                 id = ID_BASIC_STRENGTH,
-                name = "Базовая силовая",
-                exerciseNames = listOf("Отжимания", "Скручивания"),
+                name = "Basic Strength",
+                exerciseNames = listOf("Push-ups", "Crunches"),
                 workIntervalSec = 40,
                 restIntervalSec = 40,
                 totalSets = 15,
-                levelLabel = "Средний уровень",
+                levelLabel = "Intermediate",
                 isDefault = true
             ),
             WorkoutPreset(
                 id = ID_CORE,
-                name = "Пресс",
-                exerciseNames = listOf("Скручивания", "Планка"),
+                name = "Abs",
+                exerciseNames = listOf("Crunches", "Plank"),
                 workIntervalSec = 40,
                 restIntervalSec = 40,
                 totalSets = 12,
-                levelLabel = "Средний уровень",
+                levelLabel = "Intermediate",
                 isDefault = true
             )
         )

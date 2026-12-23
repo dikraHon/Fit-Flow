@@ -82,7 +82,7 @@ class WorkoutPresetDataStore(
                             workIntervalSec = obj.optInt("workIntervalSec", 60),
                             restIntervalSec = obj.optInt("restIntervalSec", 60),
                             totalSets = obj.optInt("totalSets", 15),
-                            levelLabel = obj.optString("levelLabel", "Средний уровень"),
+                            levelLabel = obj.optString("levelLabel", "Intermediate"),
                             isDefault = false
                         )
                     )

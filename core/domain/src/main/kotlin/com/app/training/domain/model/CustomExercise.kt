@@ -10,19 +10,19 @@ data class CustomExercise(
 ) {
     val isTimeBased: Boolean
         get() = !isRepetitions ||
-            name.contains("планка", ignoreCase = true) ||
-            name.contains("сек", ignoreCase = true) ||
-            name.contains("выдержк", ignoreCase = true) ||
-            name.contains("время", ignoreCase = true)
+            name.contains("plank", ignoreCase = true) ||
+            name.contains("sec", ignoreCase = true) ||
+            name.contains("hold", ignoreCase = true) ||
+            name.contains("time", ignoreCase = true)
 
     val targetText: String
-        get() = if (isRepetitions) "$targetValue повторений" else "$targetValue сек. выдержки"
+        get() = if (isRepetitions) "$targetValue reps" else "$targetValue sec hold"
 
     companion object {
         val DEFAULT_EXERCISES = listOf(
-            CustomExercise(id = 1, name = "Отжимания", isRepetitions = true, targetValue = 15, isEnabled = true, isDefault = true),
-            CustomExercise(id = 2, name = "Скручивания", isRepetitions = true, targetValue = 15, isEnabled = true, isDefault = true),
-            CustomExercise(id = 3, name = "Планка", isRepetitions = false, targetValue = 60, isEnabled = true, isDefault = true)
+            CustomExercise(id = 1, name = "Push-ups", isRepetitions = true, targetValue = 15, isEnabled = true, isDefault = true),
+            CustomExercise(id = 2, name = "Crunches", isRepetitions = true, targetValue = 15, isEnabled = true, isDefault = true),
+            CustomExercise(id = 3, name = "Plank", isRepetitions = false, targetValue = 60, isEnabled = true, isDefault = true)
         )
     }
 }

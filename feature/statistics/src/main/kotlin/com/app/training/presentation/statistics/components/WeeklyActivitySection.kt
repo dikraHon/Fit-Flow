@@ -25,7 +25,7 @@ internal fun WeeklyActivitySection(
 ) {
     Column(modifier = Modifier.fillMaxWidth()) {
         Text(
-            text = "Активность за неделю",
+            text = "Weekly Activity",
             color = FitFlowColors.TextPrimary,
             fontSize = 16.sp,
             fontWeight = FontWeight.SemiBold

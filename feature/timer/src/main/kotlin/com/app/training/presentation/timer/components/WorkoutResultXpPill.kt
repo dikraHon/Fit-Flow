@@ -75,7 +75,7 @@ internal fun WorkoutResultXpPill(
                 )
             )
             Text(
-                text = "Получено за тренировку",
+                text = "Earned for workout",
                 color = FitFlowColors.TextSecondary,
                 fontSize = 11.5.sp
             )

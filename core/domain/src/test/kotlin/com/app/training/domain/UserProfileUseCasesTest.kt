@@ -33,9 +33,9 @@ class UserProfileUseCasesTest {
         saveName("   ")
         assertFalse(getProfile().first().isRegistered)
 
-        saveName("  Алина  ")
+        saveName("  Alex  ")
         val saved = getProfile().first()
         assertTrue(saved.isRegistered)
-        assertEquals("Алина", saved.name)
+        assertEquals("Alex", saved.name)
     }
 }

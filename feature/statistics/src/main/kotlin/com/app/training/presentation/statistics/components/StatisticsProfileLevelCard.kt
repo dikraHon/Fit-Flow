@@ -87,7 +87,7 @@ internal fun StatisticsProfileLevelCard(
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     Text(
-                        text = "Уровень ${userProgress.level}",
+                        text = "Level ${userProgress.level}",
                         color = if (userName.isNotBlank()) FitFlowColors.TextSecondary else FitFlowColors.TextPrimary,
                         fontSize = if (userName.isNotBlank()) 15.sp else 20.sp,
                         fontWeight = FontWeight.SemiBold
@@ -139,7 +139,7 @@ internal fun StatisticsProfileLevelCard(
                 fontSize = 11.5.sp
             )
             Text(
-                text = "${userProgress.nextLevelXp} XP до уровня ${userProgress.level + 1}",
+                text = "${userProgress.nextLevelXp} XP to Level ${userProgress.level + 1}",
                 color = FitFlowColors.TextSecondary,
                 fontSize = 11.5.sp
             )

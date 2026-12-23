@@ -148,7 +148,7 @@ fun SettingsScreen(
                 .padding(horizontal = 20.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            SectionHeader(title = "Профиль")
+            SectionHeader(title = "Profile")
             ProfileSettingsCard(
                 userName = userName,
                 onEditNameClick = { showEditNameDialog = true }
@@ -187,7 +187,7 @@ fun SettingsScreen(
             Spacer(modifier = Modifier.height(6.dp))
 
             FitFlowGradientButton(
-                text = "Сохранить настройки",
+                text = "Save Settings",
                 onClick = {
                     viewModel.saveSettings()
                     onNavigateBack()

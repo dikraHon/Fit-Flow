@@ -89,13 +89,13 @@ fun FitFlowDrawerContent(
         ) {
             Icon(
                 imageVector = Icons.AutoMirrored.Outlined.ExitToApp,
-                contentDescription = "Выход",
+                contentDescription = "Exit",
                 tint = FitFlowColors.DrawerInactiveContent,
                 modifier = Modifier.size(22.dp)
             )
             Spacer(modifier = Modifier.width(14.dp))
             Text(
-                text = "Выход",
+                text = "Exit",
                 color = FitFlowColors.DrawerInactiveContent,
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Medium

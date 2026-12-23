@@ -159,7 +159,7 @@ fun MainMenuScreen(
         Spacer(modifier = Modifier.height(18.dp))
 
         FitFlowGradientButton(
-            text = "Начать тренировку",
+            text = "Start Workout",
             onClick = {
                 if (menuState.hasTrainedToday) {
                     showChoiceDialog = true

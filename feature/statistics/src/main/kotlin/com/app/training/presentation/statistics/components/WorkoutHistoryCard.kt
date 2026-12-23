@@ -16,6 +16,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -23,11 +24,11 @@ import com.app.training.domain.model.WorkoutResult
 import com.app.training.ui.theme.FitFlowColors
 import java.text.SimpleDateFormat
 import java.util.Date
-import java.util.Locale
 
 @Composable
 internal fun WorkoutHistoryCard(workout: WorkoutResult) {
-    val dateFormat = SimpleDateFormat("dd.MM.yyyy, HH:mm", Locale.getDefault())
+    val locale = LocalLocale.current.platformLocale
+    val dateFormat = SimpleDateFormat("dd.MM.yyyy, HH:mm", locale)
     val dateStr = dateFormat.format(Date(workout.dateMillis))
     val shape = RoundedCornerShape(18.dp)
 
@@ -50,12 +51,12 @@ internal fun WorkoutHistoryCard(workout: WorkoutResult) {
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "Подходов: ${workout.completedSets}/${workout.totalSets} • Время: ${formatDuration(workout.durationSeconds)}",
+                text = "Sets: ${workout.completedSets}/${workout.totalSets} • Time: ${formatDuration(workout.durationSeconds)}",
                 color = FitFlowColors.TextSecondary,
                 fontSize = 12.sp
             )
             Text(
-                text = "Отжимания: ${workout.totalPushUps} | Скручивания: ${workout.totalCrunches} | Планка: ${workout.totalPlankSeconds}с",
+                text = "Push-ups: ${workout.totalPushUps} | Crunches: ${workout.totalCrunches} | Plank: ${workout.totalPlankSeconds}s",
                 color = FitFlowColors.TextPlaceholder,
                 fontSize = 11.5.sp
             )
@@ -64,14 +65,14 @@ internal fun WorkoutHistoryCard(workout: WorkoutResult) {
 
             if (!workout.hasFailedExercises) {
                 Text(
-                    text = "Все упражнения выполнены (+сложность)",
+                    text = "All exercises completed (+difficulty)",
                     fontSize = 11.5.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = FitFlowColors.RestGreen
                 )
             } else {
                 Text(
-                    text = "Есть невыполненные (сложность сохранена)",
+                    text = "Some exercises missed (difficulty kept)",
                     fontSize = 11.5.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = FitFlowColors.WarningAmber

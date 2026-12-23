@@ -4,9 +4,9 @@ import java.util.Locale
 
 internal fun formatRestDuration(seconds: Int): String {
     return if (seconds >= 60 && seconds % 60 == 0) {
-        "${seconds / 60} мин"
+        "${seconds / 60} min"
     } else {
-        "$seconds сек"
+        "$seconds sec"
     }
 }
 

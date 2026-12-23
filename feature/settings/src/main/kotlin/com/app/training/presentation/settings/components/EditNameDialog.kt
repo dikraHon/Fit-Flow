@@ -34,7 +34,7 @@ internal fun EditNameDialog(
         shape = RoundedCornerShape(22.dp),
         title = {
             Text(
-                text = "Изменить имя",
+                text = "Edit Name",
                 color = FitFlowColors.TextPrimary,
                 fontSize = 19.sp,
                 fontWeight = FontWeight.Bold
@@ -44,12 +44,12 @@ internal fun EditNameDialog(
             FitFlowTextField(
                 value = name,
                 onValueChange = { name = it },
-                placeholder = "Введите имя"
+                placeholder = "Enter your name"
             )
         },
         confirmButton = {
             FitFlowGradientButton(
-                text = "Сохранить",
+                text = "Save",
                 onClick = { onSave(name) },
                 enabled = name.isNotBlank(),
                 modifier = Modifier.height(46.dp)
@@ -62,7 +62,7 @@ internal fun EditNameDialog(
                 shape = RoundedCornerShape(14.dp),
                 border = BorderStroke(1.dp, FitFlowColors.CardBorder)
             ) {
-                Text("Отмена", color = FitFlowColors.TextSecondary)
+                Text("Cancel", color = FitFlowColors.TextSecondary)
             }
         }
     )

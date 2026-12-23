@@ -64,12 +64,12 @@ internal fun ProfileSettingsCard(
             Spacer(modifier = Modifier.width(12.dp))
             Column {
                 Text(
-                    text = "Имя",
+                    text = "Name",
                     color = FitFlowColors.TextSecondary,
                     fontSize = 12.sp
                 )
                 Text(
-                    text = userName.ifBlank { "Указать имя" },
+                    text = userName.ifBlank { "Set name" },
                     color = FitFlowColors.TextPrimary,
                     fontSize = 16.sp,
                     fontWeight = FontWeight.SemiBold
@@ -78,7 +78,7 @@ internal fun ProfileSettingsCard(
         }
         Icon(
             imageVector = Icons.Outlined.Edit,
-            contentDescription = "Изменить имя",
+            contentDescription = "Edit name",
             tint = FitFlowColors.BrandAccent,
             modifier = Modifier.size(20.dp)
         )

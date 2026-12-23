@@ -30,13 +30,13 @@ internal fun TimerTopBar(
         IconButton(onClick = onOpenMenu) {
             Icon(
                 imageVector = Icons.Outlined.Menu,
-                contentDescription = "Меню",
+                contentDescription = "Menu",
                 tint = FitFlowColors.BrandAccent
             )
         }
 
         Text(
-            text = if (isWorkInterval) "Тренировка" else "Отдых",
+            text = if (isWorkInterval) "Workout" else "Rest",
             color = FitFlowColors.TextPrimary,
             fontSize = 20.sp,
             fontWeight = FontWeight.Bold
@@ -45,7 +45,7 @@ internal fun TimerTopBar(
         IconButton(onClick = onFinishEarly) {
             Icon(
                 imageVector = Icons.Default.Close,
-                contentDescription = "Завершить тренировку",
+                contentDescription = "Finish workout",
                 tint = FitFlowColors.TextSecondary
             )
         }

@@ -46,17 +46,17 @@ class WorkoutPresetUseCasesTest {
         assertEquals(WorkoutPreset.ID_FULL_WORKOUT, getSelected().first().id)
 
         select(WorkoutPreset.ID_BASIC_STRENGTH)
-        assertEquals("Базовая силовая", getSelected().first().name)
+        assertEquals("Basic Strength", getSelected().first().name)
 
         val custom = WorkoutPreset(
             id = "custom_1",
-            name = "  Утренняя  ",
-            exerciseNames = listOf("Отжимания", "Планка"),
+            name = "  Morning  ",
+            exerciseNames = listOf("Push-ups", "Plank"),
             workIntervalSec = 45,
             totalSets = 10
         )
         save(custom)
-        assertEquals("Утренняя", getSelected().first().name)
+        assertEquals("Morning", getSelected().first().name)
 
         delete("custom_1")
         assertEquals(WorkoutPreset.ID_FULL_WORKOUT, getSelected().first().id)

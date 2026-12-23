@@ -28,19 +28,19 @@ internal fun StatisticsMetricsRow(
         horizontalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         MetricCard(
-            title = "Пройд. дней",
+            title = "Active Days",
             value = "$uniqueDaysCount",
             icon = Icons.Default.CalendarToday,
             modifier = Modifier.weight(1f)
         )
         MetricCard(
-            title = "Тренировок",
+            title = "Workouts",
             value = "$totalWorkoutsCount",
             icon = Icons.Default.FitnessCenter,
             modifier = Modifier.weight(1f)
         )
         MetricCard(
-            title = "Время",
+            title = "Time",
             value = formatDuration(totalDurationSeconds),
             icon = Icons.Default.Timer,
             modifier = Modifier.weight(1f)
@@ -64,8 +64,8 @@ internal fun StatisticsExerciseTotalsCard(
             .padding(vertical = 16.dp, horizontal = 12.dp),
         horizontalArrangement = Arrangement.SpaceAround
     ) {
-        StatSubItem("Отжимания", "$totalPushUps")
-        StatSubItem("Скручивания", "$totalCrunches")
-        StatSubItem("Планка", "${totalPlankSeconds / 60} мин")
+        StatSubItem("Push-ups", "$totalPushUps")
+        StatSubItem("Crunches", "$totalCrunches")
+        StatSubItem("Plank", "${totalPlankSeconds / 60} min")
     }
 }

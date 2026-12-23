@@ -70,13 +70,13 @@ internal fun SetProgressCard(
 
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                text = "Текущий подход",
+                text = "Current set",
                 color = FitFlowColors.TextSecondary,
                 fontSize = 12.sp
             )
             Spacer(modifier = Modifier.height(2.dp))
             Text(
-                text = "$currentSet из $safeTotal",
+                text = "$currentSet of $safeTotal",
                 color = FitFlowColors.TextPrimary,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.SemiBold

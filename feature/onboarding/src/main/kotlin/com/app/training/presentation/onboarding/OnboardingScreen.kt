@@ -79,7 +79,7 @@ fun OnboardingScreen(
             verticalArrangement = Arrangement.Center
         ) {
             Text(
-                text = "Привет!",
+                text = "Welcome!",
                 color = FitFlowColors.TextPrimary,
                 fontSize = 30.sp,
                 fontWeight = FontWeight.Bold
@@ -88,7 +88,7 @@ fun OnboardingScreen(
             Spacer(modifier = Modifier.height(6.dp))
 
             Text(
-                text = "Введи свое имя и начинай тренировку",
+                text = "Enter your name and start your workout",
                 color = FitFlowColors.TextSecondary,
                 fontSize = 16.sp
             )
@@ -98,7 +98,7 @@ fun OnboardingScreen(
             FitFlowTextField(
                 value = state.name,
                 onValueChange = viewModel::onNameChanged,
-                placeholder = "Алина",
+                placeholder = "Alex",
                 keyboardOptions = KeyboardOptions(
                     capitalization = KeyboardCapitalization.Words,
                     imeAction = ImeAction.Done
@@ -111,7 +111,7 @@ fun OnboardingScreen(
             Spacer(modifier = Modifier.height(24.dp))
 
             FitFlowGradientButton(
-                text = "Продолжить",
+                text = "Continue",
                 onClick = viewModel::onContinueClicked,
                 enabled = state.canContinue
             )

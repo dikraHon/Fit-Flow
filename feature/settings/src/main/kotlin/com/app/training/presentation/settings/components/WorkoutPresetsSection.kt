@@ -28,8 +28,8 @@ internal fun WorkoutPresetsSection(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            SectionHeader(title = "Карточки тренировок")
-            SectionActionBadge(label = "Создать", onClick = onAddPresetClick)
+            SectionHeader(title = "Workout Presets")
+            SectionActionBadge(label = "Create", onClick = onAddPresetClick)
         }
 
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {

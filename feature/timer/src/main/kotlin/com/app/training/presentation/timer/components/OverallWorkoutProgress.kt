@@ -47,7 +47,7 @@ internal fun OverallWorkoutProgress(
                 )
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
-                    text = "Время тренировки",
+                    text = "Workout time",
                     color = FitFlowColors.TextSecondary.copy(alpha = 0.85f),
                     fontSize = 12.5.sp
                 )

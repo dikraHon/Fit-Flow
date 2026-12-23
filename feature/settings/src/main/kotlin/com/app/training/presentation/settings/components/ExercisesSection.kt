@@ -24,8 +24,8 @@ internal fun ExercisesSection(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            SectionHeader(title = "Мои упражнения")
-            SectionActionBadge(label = "Добавить", onClick = onAddExerciseClick)
+            SectionHeader(title = "My Exercises")
+            SectionActionBadge(label = "Add", onClick = onAddExerciseClick)
         }
 
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {

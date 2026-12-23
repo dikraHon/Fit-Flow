@@ -32,9 +32,9 @@ internal fun ReminderSettingsCard(
     onClick: () -> Unit
 ) {
     val reminderSummary = when (reminderSettings.frequency) {
-        ReminderFrequency.OFF -> "Выключены"
-        ReminderFrequency.DAILY -> "Каждый день в ${reminderSettings.formattedTime}"
-        ReminderFrequency.EVERY_OTHER_DAY -> "Через день в ${reminderSettings.formattedTime}"
+        ReminderFrequency.OFF -> "Off"
+        ReminderFrequency.DAILY -> "Every day at ${reminderSettings.formattedTime}"
+        ReminderFrequency.EVERY_OTHER_DAY -> "Every other day at ${reminderSettings.formattedTime}"
     }
     val remShape = RoundedCornerShape(18.dp)
     Row(
@@ -57,7 +57,7 @@ internal fun ReminderSettingsCard(
             Spacer(modifier = Modifier.width(12.dp))
             Column {
                 Text(
-                    text = "Напоминания о тренировках",
+                    text = "Workout Reminders",
                     color = FitFlowColors.TextPrimary,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold
@@ -70,7 +70,7 @@ internal fun ReminderSettingsCard(
             }
         }
         Text(
-            text = "Изменить",
+            text = "Edit",
             color = FitFlowColors.BrandAccent,
             fontSize = 13.sp,
             fontWeight = FontWeight.SemiBold

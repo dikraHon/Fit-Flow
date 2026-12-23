@@ -172,14 +172,14 @@ internal fun AddWorkoutCard(
         ) {
             Icon(
                 imageVector = Icons.Default.Add,
-                contentDescription = "Добавить тренировку",
+                contentDescription = "Add workout",
                 tint = FitFlowColors.TextPrimary,
                 modifier = Modifier.size(22.dp)
             )
         }
         Spacer(modifier = Modifier.height(8.dp))
         Text(
-            text = "Добавить тренировку",
+            text = "Add Workout",
             color = FitFlowColors.TextSecondary,
             fontSize = 11.sp,
             textAlign = TextAlign.Center,

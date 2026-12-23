@@ -100,7 +100,7 @@ internal fun TimeUnitStepper(
         ) {
             Icon(
                 imageVector = Icons.Default.Remove,
-                contentDescription = "Меньше",
+                contentDescription = "Decrease",
                 tint = FitFlowColors.TextPrimary,
                 modifier = Modifier.size(18.dp)
             )
@@ -124,7 +124,7 @@ internal fun TimeUnitStepper(
         ) {
             Icon(
                 imageVector = Icons.Default.Add,
-                contentDescription = "Больше",
+                contentDescription = "Increase",
                 tint = FitFlowColors.TextPrimary,
                 modifier = Modifier.size(18.dp)
             )

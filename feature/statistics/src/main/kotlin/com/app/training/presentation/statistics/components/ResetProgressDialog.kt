@@ -52,14 +52,14 @@ internal fun ResetProgressDialog(
                 .padding(22.dp)
         ) {
             Text(
-                text = "Сброс прогресса",
+                text = "Reset Progress",
                 color = FitFlowColors.TextPrimary,
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Вы уверены, что хотите сбросить весь накопленный опыт и очистить всю историю тренировок?",
+                text = "Are you sure you want to reset all earned XP and clear your entire workout history?",
                 color = FitFlowColors.TextSecondary,
                 fontSize = 14.sp,
                 lineHeight = 20.sp
@@ -79,7 +79,7 @@ internal fun ResetProgressDialog(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = "Отмена",
+                        text = "Cancel",
                         color = Color.White,
                         fontSize = 15.sp,
                         fontWeight = FontWeight.Medium
@@ -96,7 +96,7 @@ internal fun ResetProgressDialog(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = "Сбросить",
+                        text = "Reset",
                         color = FitFlowColors.BrandAccent,
                         fontSize = 15.sp,
                         fontWeight = FontWeight.Medium
